@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew & Bloom Cafe — Est. 2025 | Maginhawa St., Quezon City</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Anton, Cormorant Garamond, Playfair Display, Plus Jakarta Sans & Pinyon Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F6F2EA',
+            beigeCard: '#EBE4D5',
+            olive: '#6D7448',
+            sage: '#7D8C6E',
+            espresso: '#2C221E',
+            terracotta: '#C87A72',
+            darkVenue: '#1E1815',
+            warmGold: '#D4A86A'
+          },
+          fontFamily: {
+            anton: ['"Anton"', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle organic parchment paper texture & botanical styling */
+    body {
+      background-color: #F6F2EA;
+      color: #2C221E;
+      background-image: 
+        radial-gradient(rgba(109, 116, 72, 0.05) 1px, transparent 0),
+        radial-gradient(rgba(44, 34, 30, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F2EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4BBA8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6D7448;
+    }
+
+    /* Torn Paper Edge Effect for Buy 1 Take 1 Voucher (Page 6) */
+    .torn-voucher {
+      position: relative;
+      background: #EBE4D5;
+      filter: drop-shadow(0 10px 20px rgba(44, 34, 30, 0.08));
+    }
+    .torn-voucher::before,
+    .torn-voucher::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background-size: 24px 12px;
+    }
+    .torn-voucher::before {
+      top: -11px;
+      background-image: radial-gradient(circle at 12px 0, transparent 7px, #EBE4D5 7.5px);
+    }
+    .torn-voucher::after {
+      bottom: -11px;
+      background-image: radial-gradient(circle at 12px 12px, transparent 7px, #EBE4D5 7.5px);
+    }
+
+    /* Ink Stamp Animation */
+    @keyframes stampDrop {
+      0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.95) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .stamp-animate {
+      animation: stampDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth tab panel fade */
+    .tab-panel {
+      animation: fadeSlideIn 0.55s ease-in-out forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide scrollbar for horizontal pill filters */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animated typing indicator dots for Instagram DM */
+    @keyframes dmTypingDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .dm-dot-1 { animation: dmTypingDot 1.1s infinite ease-in-out 0s; }
+    .dm-dot-2 { animation: dmTypingDot 1.1s infinite ease-in-out 0.18s; }
+    .dm-dot-3 { animation: dmTypingDot 1.1s infinite ease-in-out 0.36s; }
+
+    /* Side-by-Side iPhone + External Concierge Chat Layout */
+    #ig-iphone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    @media (min-width: 769px) {
+      #ig-iphone-stage {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+    }
+    #ig-external-chat-card {
+      width: 100%;
+      max-width: 390px;
+      height: 520px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(44, 34, 30, 0.14);
+      border: 1px solid #E5DEC9;
+      overflow: hidden;
+      flex-direction: column;
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+    @media (min-width: 769px) {
+      #ig-external-chat-card {
+        width: 340px;
+        max-width: 340px;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Anton Typography & Billiard-Ball Number Circle for 4 Main Navigation Tabs */
+    .nav-tab {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      font-size: 12.5px;
+      line-height: 1.1;
+      padding: 6.5px 14px;
+      gap: 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .billiard-badge {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: #FFFFFF;
+      border: 1.75px solid #2C221E;
+      box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.15);
+      color: #1F1714;
+      font-family: 'Anton', sans-serif;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .nav-tabs-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    @media (max-width: 768px) {
+      .nav-tabs-group {
+        justify-content: flex-start;
+        overflow-x: auto;
+      }
+    }
+
+    /* Authentic Scrapbook Polaroid Frames for Menu Category Headers */
+    .category-polaroid {
+      width: 76px;
+      background: #FFFFFF;
+      padding: 6px 6px 18px 6px;
+      border-radius: 3px;
+      box-shadow: 0 6px 14px rgba(44, 34, 30, 0.14);
+      border: 1px solid rgba(44, 34, 30, 0.08);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .category-polaroid.tilt-odd {
+      transform: rotate(-2.5deg);
+    }
+    .category-polaroid.tilt-even {
+      transform: rotate(2deg);
+    }
+    .category-polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 10px 20px rgba(44, 34, 30, 0.18);
+    }
+    .category-polaroid-photo {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: #F6F2EA;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(44, 34, 30, 0.06);
+    }
+
+    /* Soft-Rounded Square ("Squircle") Photo Frame for Individual Menu Items */
+    .menu-squircle {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: #F6F2EA;
+      border: 1.5px solid rgba(44, 34, 30, 0.14);
+      box-shadow: 0 3px 8px rgba(44, 34, 30, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .menu-squircle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .menu-item-card:hover .menu-squircle img {
+      transform: scale(1.06);
+    }
+
+    /* High-Contrast Hand-Painted White Brush-Stroke Price Badge */
+    .menu-brush-price,
+    .price-tag {
+      position: relative;
+      background-color: #FFFFFF;
+      color: #2C221E !important;
+      font-weight: 800;
+      font-size: 13.5px;
+      line-height: 1.1;
+      padding: 6px 18px;
+      border-radius: 999px 14px 999px 16px;
+      box-shadow: 0 2px 6px rgba(44, 34, 30, 0.10);
+      border: 1px solid rgba(44, 34, 30, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transform: rotate(-1.5deg) translateZ(0);
+      backface-visibility: hidden;
+    }
+    .menu-brush-price::before,
+    .price-tag::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: var(--white-brush-png);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      display: none;
+    }
+    .menu-brush-price .price-text,
+    .price-tag .price-text {
+      position: relative;
+      z-index: 2;
+      color: #2C221E !important;
+      opacity: 1 !important;
+      line-height: 1;
+      white-space: nowrap;
+      transform: translateZ(0);
+    }
+    .menu-brush-price.brush-ready,
+    .price-tag.brush-ready {
+      background-color: transparent;
+      border-color: transparent;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .menu-brush-price.brush-ready::before,
+    .price-tag.brush-ready::before {
+      display: block;
+    }
+    .menu-brush-price::before,
+    .price-tag::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: var(--white-brush-png);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .menu-brush-price .price-text,
+    .price-tag .price-text {
+      position: relative;
+      z-index: 2;
+      color: #2C221E !important;
+      opacity: 1 !important;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .menu-brush-price.brush-ready,
+    .price-tag.brush-ready {
+      background-color: transparent;
+      border-color: transparent;
+      border-radius: 0;
+    }
+    .menu-brush-price.brush-ready::before,
+    .price-tag.brush-ready::before {
+      opacity: 1;
+    }
+
+    /* Editorial Olive Hint Pill (Reels, Menu Photo Tap, Feed & Events) */
+    .menu-photo-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(109, 116, 72, 0.12);
+      border: 1px solid rgba(109, 116, 72, 0.28);
+      color: #4A5031;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    @media (max-width: 639px) {
+      .menu-photo-hint-pill {
+        font-size: 9.5px;
+        padding: 4px 10px;
+      }
+      #dietary-toggle-btn {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+    }
+    .menu-photo-hint-pill:hover {
+      background: rgba(109, 116, 72, 0.2);
+      border-color: rgba(109, 116, 72, 0.45);
+      animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Safety net: hide any hint pill next to Dietary & Flavor Add-Ons */
+    #dietary-toggle-btn ~ .menu-photo-hint-pill {
+      display: none !important;
+    }
+
+    /* Crisp White Botanical Corner-Frame Hero Card */
+    .hero-botanical-card {
+      background-color: #FDFCFA;
+      border-radius: 16px;
+      border: 1px solid rgba(44, 34, 30, 0.08);
+      box-shadow: 0 14px 34px rgba(44, 34, 30, 0.10);
+      padding: 32px 24px;
+    }
+    @media (min-width: 1024px) {
+      .hero-botanical-card {
+        padding: 48px 56px;
+      }
+    }
+
+    /* Tactile Artisan Stationery Paper Surface & Double-Line Border for Bottom Quote Cards */
+    .quote-stationery-card {
+      background-color: #FAF6EE;
+      background-image:
+        linear-gradient(rgba(250, 246, 238, 0.74), rgba(250, 246, 238, 0.74)),
+        url('https://i.postimg.cc/hG8wD6Fm/white-paper-texture.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(44, 34, 30, 0.16);
+      border-radius: 16px;
+      outline: 1px dashed rgba(109, 116, 72, 0.35);
+      outline-offset: -7px;
+      box-shadow: 0 10px 24px rgba(44, 34, 30, 0.06);
+      padding: 32px 28px;
+    }
+
+    /* Editorial Bottom-Right "Next Tab" Flow Button */
+    .next-tab-row {
+      display: flex;
+      justify-content: flex-end;
+      max-width: 1120px;
+      margin: 20px auto 32px auto;
+      padding: 0 16px;
+    }
+    .next-tab-btn {
+      background: #2C221E;
+      color: #FAF6EE;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Anton', sans-serif;
+      font-size: 13.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(44, 34, 30, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .next-tab-btn:hover {
+      background: #6D7448;
+      transform: translateY(-1px);
+    }
+    .next-tab-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Tactile Torn-Edge White Paper Texture Strip for the 5 Main Section Headings */
+    .torn-paper-heading {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      filter: drop-shadow(0 4px 10px rgba(44, 34, 30, 0.09));
+    }
+    .torn-paper-strip-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #FFFFFF;
+      background-image: radial-gradient(rgba(44, 34, 30, 0.035) 1px, transparent 0);
+      background-size: 12px 12px;
+      clip-path: polygon(
+        1% 14%, 5% 6%, 12% 11%, 19% 4%, 27% 10%, 35% 5%, 43% 11%, 51% 4%, 60% 10%, 68% 5%, 76% 11%, 84% 4%, 92% 10%, 98% 6%,
+        100% 22%, 97% 36%, 100% 50%, 98% 66%, 100% 82%, 97% 94%,
+        91% 90%, 83% 96%, 75% 89%, 67% 95%, 59% 90%, 50% 96%, 42% 89%, 33% 95%, 25% 90%, 17% 96%, 9% 89%, 3% 94%,
+        0% 80%, 2% 64%, 0% 48%, 3% 32%
+      );
+    }
+    .torn-paper-heading-text {
+      position: relative;
+      z-index: 1;
+      color: #2C221E;
+    }
+
+    /* 3D Book / Zine Page-Flip Transition for Tab 4 Coffee Facts */
+    .fact-book-viewport {
+      perspective: 1400px;
+    }
+    #fact-card-stage {
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    @keyframes pageFlipOutNext {
+      0%   { transform: rotateY(0deg); opacity: 1; }
+      100% { transform: rotateY(-28deg) translateX(-18px); opacity: 0; }
+    }
+    @keyframes pageFlipInNext {
+      0%   { transform: rotateY(28deg) translateX(18px); opacity: 0; }
+      100% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+    }
+    @keyframes pageFlipOutPrev {
+      0%   { transform: rotateY(0deg); opacity: 1; }
+      100% { transform: rotateY(28deg) translateX(18px); opacity: 0; }
+    }
+    @keyframes pageFlipInPrev {
+      0%   { transform: rotateY(-28deg) translateX(-18px); opacity: 0; }
+      100% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+    }
+    .flip-out-next {
+      transform-origin: left center;
+      animation: pageFlipOutNext 0.22s ease-in forwards;
+    }
+    .flip-in-next {
+      transform-origin: right center;
+      animation: pageFlipInNext 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .flip-out-prev {
+      transform-origin: right center;
+      animation: pageFlipOutPrev 0.22s ease-in forwards;
+    }
+    .flip-in-prev {
+      transform-origin: left center;
+      animation: pageFlipInPrev 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Interactive Tactile Brown Kraft-Paper Split-Door Cover for Reel Cards */
+    .reel-card {
+      position: relative;
+    }
+    .reel-kraft-cover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 74px;
+      z-index: 4;
+      overflow: hidden;
+      pointer-events: none;
+      display: flex;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+    .reel-kraft-door {
+      width: 50%;
+      height: 100%;
+      background-color: #C2A07C;
+      background-image:
+        radial-gradient(rgba(44, 34, 30, 0.08) 1px, transparent 0),
+        linear-gradient(135deg, #CAA986 0%, #B38F6A 100%);
+      background-size: 10px 10px, 100% 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .reel-kraft-door.left-door {
+      border-right: 1px dashed rgba(44, 34, 30, 0.35);
+      box-shadow: inset -6px 0 12px rgba(44, 34, 30, 0.06);
+    }
+    .reel-kraft-door.right-door {
+      box-shadow: inset 6px 0 12px rgba(44, 34, 30, 0.06);
+    }
+    .reel-kraft-stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-3deg);
+      z-index: 1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F6F2EA;
+      border: 1.5px dashed rgba(44, 34, 30, 0.45);
+      color: #2C221E;
+      font-family: 'Anton', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(44, 34, 30, 0.16);
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+    .reel-card:hover .reel-kraft-door.left-door,
+    .reel-card.is-open .reel-kraft-door.left-door {
+      transform: translateX(-102%);
+    }
+    .reel-card:hover .reel-kraft-door.right-door,
+    .reel-card.is-open .reel-kraft-door.right-door {
+      transform: translateX(102%);
+    }
+    .reel-card:hover .reel-kraft-stamp,
+    .reel-card.is-open .reel-kraft-stamp {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(0deg) scale(0.92);
+    }
+.rack-focus-section {
+  transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
+  will-change: filter, opacity, transform;
+}
+.rack-focus-section.is-blurred {
+  filter: blur(4px);
+  opacity: 0.62;
+  transform: scale(0.985);
+}
+.rack-focus-section:hover {
+  filter: blur(0px) !important;
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-olive selection:text-parchment min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-espresso/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between flex-shrink-0">
+        <a href="#top" onclick="event.preventDefault(); goToNextTab('menu')" class="flex items-center gap-3 group flex-shrink-0 cursor-pointer" aria-label="Go to Overview & Menu">
+          <!-- Mini Botanical Crest SVG -->
+          <div class="w-10 h-10 rounded-full bg-beigeCard border border-olive/30 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="27" stroke="#6D7448" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="32" cy="32" r="18" stroke="#2C221E" stroke-width="1.8"/>
+              <path d="M50 29H53C54.6569 29 56 30.3431 56 32C56 33.6569 54.6569 35 53 35H50" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- 6-petal latte art flower -->
+              <g transform="translate(32,32)" stroke="#6D7448" stroke-width="1.4">
+                <ellipse cx="0" cy="-6" rx="2.5" ry="5.5" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-6" rx="2.5" ry="5.5" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-6" rx="2.5" ry="5.5" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-6" rx="2.5" ry="5.5" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-6" rx="2.5" ry="5.5" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-6" rx="2.5" ry="5.5" transform="rotate(300)"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-1.5 whitespace-nowrap">
+              <span class="font-serif font-bold tracking-wider text-base sm:text-lg text-espresso">BREW &amp; BLOOM</span>
+              <span class="font-script text-2xl text-olive leading-none">Cafe</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Mobile Order Drawer Trigger -->
+        <button onclick="toggleOrderDrawer()" class="md:hidden relative flex items-center gap-1.5 px-3 py-2 rounded-full bg-olive text-parchment font-anton uppercase tracking-wider text-xs shadow-sm active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>TRAY</span>
+          <span id="mobile-cart-badge" class="bg-terracotta text-white font-sans text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- 4 Primary Navigation Tabs (Anton ALL CAPS + Billiard-Ball Number Circles) -->
+      <nav aria-label="Primary Sections" class="nav-tabs-group no-scrollbar py-1 px-0.5 flex-1 min-w-0">
+        <button data-tab="menu" onclick="switchTab('menu')" class="nav-tab active-tab inline-flex items-center transition-all bg-espresso text-parchment shadow-sm">
+          <span class="billiard-badge">1</span>
+          <span>OVERVIEW &amp; MENU</span>
+        </button>
+        <button data-tab="social" onclick="switchTab('social')" class="nav-tab inline-flex items-center transition-all text-espresso/85 hover:bg-beigeCard">
+          <span class="billiard-badge">2</span>
+          <span>SOCIAL GRID</span>
+        </button>
+        <button data-tab="events" onclick="switchTab('events')" class="nav-tab inline-flex items-center transition-all text-espresso/85 hover:bg-beigeCard">
+          <span class="billiard-badge">3</span>
+          <span>EVENTS &amp; PROMOS</span>
+        </button>
+        <button data-tab="facts" onclick="switchTab('facts')" class="nav-tab inline-flex items-center transition-all text-espresso/85 hover:bg-beigeCard">
+          <span class="billiard-badge">4</span>
+          <span>COFFEE FACTS</span>
+        </button>
+      </nav>
+
+      <!-- Desktop Order Tray Button -->
+      <button onclick="toggleOrderDrawer()" class="hidden md:flex flex-shrink-0 items-center gap-2 px-4 py-2 rounded-full bg-olive hover:bg-olive/90 text-parchment font-anton uppercase tracking-wider text-sm shadow-sm transition active:scale-95">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span>COFFEE DATE TRAY</span>
+        <span id="desktop-cart-badge" class="bg-terracotta text-white font-sans text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
+
+    <!-- =====================================================================
+         TAB 1: OVERVIEW & MENU
+         ===================================================================== -->
+    <section id="tab-menu" class="tab-panel space-y-10">
+      <!-- Crisp White Botanical Corner-Frame Hero Card -->
+      <div class="hero-botanical-card relative overflow-hidden">
+        <!-- Top-Left & Bottom-Right Decorative Botanical Leaves -->
+        <svg class="pointer-events-none absolute top-0 left-0 w-24 h-24 text-olive/25" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M8 8 C28 12, 46 28, 52 52" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M22 14 C34 10, 44 18, 40 28 C30 30, 22 24, 22 14 Z" fill="currentColor"/>
+          <path d="M12 28 C10 40, 18 48, 28 44 C30 34, 22 26, 12 28 Z" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-0 right-0 w-24 h-24 text-olive/25 rotate-180" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M8 8 C28 12, 46 28, 52 52" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M22 14 C34 10, 44 18, 40 28 C30 30, 22 24, 22 14 Z" fill="currentColor"/>
+          <path d="M12 28 C10 40, 18 48, 28 44 C30 34, 22 26, 12 28 Z" fill="currentColor"/>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Half: Enlarged Circular Logo + Headline & Intro -->
+          <div class="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-center gap-6 text-center sm:text-left">
+            <div style="width: 116px; height: 116px; border-radius: 50%; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #F7F3EB; box-shadow: 0 6px 18px rgba(44, 34, 30, 0.08);" class="sm:w-[116px] sm:h-[116px]">
+              <img src="https://i.postimg.cc/nL4fQkrk/brew-and-bloom-logo-icon.jpg" alt="Brew & Bloom Cafe Logo" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.28);">
+            </div>
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-olive/12 border border-olive/25 text-olive text-[10.5px] font-bold uppercase tracking-[0.2em]">Est. 2025 · Maginhawa St., QC</span>
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                Take life one <span class="font-script font-normal text-4xl sm:text-6xl text-olive">sip</span> at a time.
+              </h1>
+              <p class="text-sm sm:text-base text-espresso/80 max-w-md">
+                Your daily pause button for slow mornings, warm pastries, and unhurried catch-ups.
+              </p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+                <span class="px-3 py-1 rounded-full bg-beigeCard text-xs font-semibold text-espresso/85">Open Daily: 8 AM – 10 PM</span>
+                <span class="px-3 py-1 rounded-full bg-beigeCard text-xs font-semibold text-espresso/85">Free Wi-Fi &amp; Outlets</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Half: Signature Spotlight Cards -->
+          <div class="lg:col-span-5 flex flex-wrap sm:flex-nowrap justify-center lg:justify-end gap-3.5 items-stretch">
+            <button type="button" onclick="openMenuPreviewModal('Caramel Latte')" style="width: 205px; flex: 0 0 205px; box-sizing: border-box; padding: 12px; overflow: hidden;" class="h-full text-left rounded-2xl bg-parchment border border-espresso/12 shadow-sm hover:shadow-md hover:border-olive/40 transition group cursor-pointer flex flex-col">
+              <div class="aspect-square w-full rounded-xl overflow-hidden bg-beigeCard mb-2.5">
+                <img src="https://i.postimg.cc/yd45nHqH/caramel-latte.jpg" alt="Caramel Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-olive">House Spotlight</p>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; width: 100%; min-width: 0;">
+                <p style="font-family: 'Anton', sans-serif; font-size: 14.5px; letter-spacing: 0.02em; line-height: 1.05; color: #2C221E; white-space: nowrap; text-transform: uppercase;">Caramel Latte</p>
+                <span style="font-size: 12px; font-weight: 800; padding: 3px 8px; background: #FFFFFF; color: #2C221E; border-radius: 999px; flex-shrink: 0; box-shadow: 0 3px 8px rgba(44, 34, 30, 0.09); line-height: 1;">₱169</span>
+              </div>
+            </button>
+            <button type="button" onclick="openMenuPreviewModal('Classic Croissant')" style="width: 205px; flex: 0 0 205px; box-sizing: border-box; padding: 12px; overflow: hidden;" class="h-full text-left rounded-2xl bg-parchment border border-espresso/12 shadow-sm hover:shadow-md hover:border-olive/40 transition group cursor-pointer flex flex-col">
+              <div class="aspect-square w-full rounded-xl overflow-hidden bg-beigeCard mb-2.5">
+                <img src="https://i.postimg.cc/wBK0YQww/butter-croissant.jpg" alt="Butter Croissant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Baked Daily</p>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; width: 100%; min-width: 0;">
+                <p style="font-family: 'Anton', sans-serif; font-size: 14.5px; letter-spacing: 0.02em; line-height: 1.05; color: #2C221E; white-space: nowrap; text-transform: uppercase;">Classic Croissant</p>
+                <span style="font-size: 12px; font-weight: 800; padding: 3px 8px; background: #FFFFFF; color: #2C221E; border-radius: 999px; flex-shrink: 0; box-shadow: 0 3px 8px rgba(44, 34, 30, 0.09); line-height: 1;">₱90</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watch Our Story: 3-Reel Vertical Strip -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-olive block mb-1">Cafe Reels</span>
+            <h2 class="torn-paper-heading font-serif text-2xl sm:text-3xl font-bold">
+              <span class="torn-paper-strip-bg" aria-hidden="true"></span>
+              <span class="torn-paper-heading-text">Watch Our Story</span>
+            </h2>
+          </div>
+        </div>
+        <div id="reels-strip-grid" class="grid grid-cols-1 sm:grid-cols-3" style="gap: 20px;"></div>
+      </div>
+
+      <!-- Cafe Menu & Price List + Sidebar Receipt Calculator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <div style="width: 100%; margin-bottom: 14px;">
+            <span class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-olive block" style="margin-bottom: 6px;">Handcrafted Daily</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%;" class="flex-wrap sm:flex-nowrap">
+              <h2 class="torn-paper-heading font-serif text-3xl font-bold">
+                <span class="torn-paper-strip-bg" aria-hidden="true"></span>
+                <span class="torn-paper-heading-text">Cafe Menu &amp; Price List</span>
+              </h2>
+
+              <!-- Interactive Menu Search Pill & Floating Pop-Out -->
+              <div id="menu-search-wrapper" class="relative flex-shrink-0 ml-auto sm:ml-0">
+                <button type="button" id="menu-search-trigger" onclick="openMenuSearchPopover()" aria-expanded="false" aria-controls="menu-search-popover"
+                  style="background: #FDFCFA; border: 1.5px solid rgba(44, 34, 30, 0.16); border-radius: 999px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 8px; color: #2C221E; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(44, 34, 30, 0.05);"
+                  class="hover:border-olive/50 transition whitespace-nowrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-olive flex-shrink-0" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <span id="menu-search-trigger-label" class="text-espresso/70">Search items or categories...</span>
+                </button>
+
+                <!-- Floating Search Pop-Out Card -->
+                <div id="menu-search-popover" style="display: none; z-index: 40;" class="absolute right-0 mt-2 w-[300px] sm:w-[340px] rounded-2xl bg-parchment border border-espresso/15 shadow-2xl p-3 space-y-2.5">
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-espresso/15 focus-within:border-olive transition">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-olive flex-shrink-0" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input id="menu-search-input" type="text" oninput="handleMenuSearchInput(this.value)" placeholder="Type a drink, pastry, or category (e.g. Signature Coffee)..." class="flex-1 bg-transparent text-xs sm:text-sm text-espresso placeholder-espresso/45 focus:outline-none min-w-0">
+                    <button type="button" onclick="clearMenuSearch()" aria-label="Clear search" class="w-6 h-6 rounded-full bg-beigeCard hover:bg-espresso hover:text-parchment text-espresso text-[11px] font-bold flex items-center justify-center transition cursor-pointer flex-shrink-0">✕</button>
+                  </div>
+                  <div id="menu-search-results" class="max-h-64 overflow-y-auto pr-0.5 space-y-1.5"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strict Single-Line Horizontal Row: Dietary & Flavor Add-Ons + Tap Hint Pill -->
+          <div style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 12px; width: 100%; margin-bottom: 14px;">
+            <button type="button" id="dietary-toggle-btn" onclick="toggleDietaryInfo()" aria-expanded="false" style="white-space: nowrap; flex-shrink: 0;" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-beigeCard hover:bg-olive/15 border border-espresso/15 text-xs font-semibold text-espresso transition cursor-pointer">
+              <span>🌿 Dietary &amp; Flavor Add-Ons</span>
+              <span class="text-[10px]">▾</span>
+            </button>
+            <span class="menu-photo-hint-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/>
+                <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/>
+                <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/>
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+              </svg>
+              <span>TAP ANY PHOTO FOR TASTING NOTES &amp; KCAL</span>
+            </span>
+          </div>
+
+          <!-- Collapsible Dietary & Add-Ons Panel -->
+          <div id="dietary-panel" class="hidden rounded-2xl bg-beigeCard/70 border border-espresso/12 p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap gap-2">
+              <span class="font-bold text-olive uppercase tracking-wider mr-1">Milk Swaps:</span>
+              <span class="px-2.5 py-1 rounded-full bg-parchment border border-espresso/10">Oat Milk +₱35</span>
+              <span class="px-2.5 py-1 rounded-full bg-parchment border border-espresso/10">Soy Milk +₱25</span>
+              <span class="px-2.5 py-1 rounded-full bg-parchment border border-espresso/10">Almond Milk +₱35</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-bold text-olive uppercase tracking-wider mr-1">Flavor Add-Ons:</span>
+              <span class="px-2.5 py-1 rounded-full bg-parchment border border-espresso/10">Extra Espresso Shot +₱40</span>
+              <span class="px-2.5 py-1 rounded-full bg-parchment border border-espresso/10">Caramel Drizzle +₱25</span>
+              <span class="px-2.5 py-1 rounded-full bg-parchment border border-espresso/10">Hazelnut / Vanilla Syrup +₱25</span>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1 border-t border-espresso/10">
+              <span class="font-bold text-terracotta uppercase tracking-wider mr-1">Tags:</span>
+              <span class="px-2 py-0.5 rounded-md bg-parchment font-semibold">GF = Gluten-Free</span>
+              <span class="px-2 py-0.5 rounded-md bg-parchment font-semibold">D = Dairy</span>
+              <span class="px-2 py-0.5 rounded-md bg-parchment font-semibold">N = Contains Nuts</span>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-cat="Signature Coffee" onclick="filterMenu('Signature Coffee')" class="menu-pill px-3.5 py-1.5 rounded-full bg-olive text-parchment shadow-sm text-xs font-semibold whitespace-nowrap transition cursor-pointer">Signature Coffee</button>
+            <button type="button" data-cat="Specialty Drinks" onclick="filterMenu('Specialty Drinks')" class="menu-pill px-3.5 py-1.5 rounded-full bg-beigeCard text-espresso hover:bg-olive/15 text-xs font-medium whitespace-nowrap transition cursor-pointer">Specialty Drinks</button>
+            <button type="button" data-cat="Sandwich & Bites" onclick="filterMenu('Sandwich & Bites')" class="menu-pill px-3.5 py-1.5 rounded-full bg-beigeCard text-espresso hover:bg-olive/15 text-xs font-medium whitespace-nowrap transition cursor-pointer">Sandwich &amp; Bites</button>
+            <button type="button" data-cat="Pastries & Sweets" onclick="filterMenu('Pastries & Sweets')" class="menu-pill px-3.5 py-1.5 rounded-full bg-beigeCard text-espresso hover:bg-olive/15 text-xs font-medium whitespace-nowrap transition cursor-pointer">Pastries &amp; Sweets</button>
+            <button type="button" data-cat="Tea & Non-Coffee" onclick="filterMenu('Tea & Non-Coffee')" class="menu-pill px-3.5 py-1.5 rounded-full bg-beigeCard text-espresso hover:bg-olive/15 text-xs font-medium whitespace-nowrap transition cursor-pointer">Tea &amp; Non-Coffee</button>
+          </div>
+
+          <!-- Dynamic Menu Grid -->
+          <div id="menu-grid" class="space-y-8"></div>
+        </div>
+
+        <!-- Sticky Desktop Sidebar: Your Coffee Date Receipt Calculator -->
+        <aside class="hidden lg:block lg:col-span-4 sticky top-24">
+          <div class="rounded-3xl bg-beigeCard border border-espresso/15 shadow-lg p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-espresso/12 pb-3">
+              <div>
+                <span class="text-[10.5px] font-bold uppercase tracking-widest text-olive">Live Estimator</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso">Your Coffee Date</h3>
+              </div>
+              <span id="sidebar-item-count" class="px-2.5 py-1 rounded-full bg-parchment border border-espresso/10 text-xs font-semibold text-espresso">0 items</span>
+            </div>
+
+            <div id="sidebar-cart-items" class="max-h-72 overflow-y-auto pr-1"></div>
+
+            <div class="border-t border-espresso/12 pt-3 space-y-2 text-xs">
+              <div class="flex justify-between text-espresso/80">
+                <span>Me Total</span>
+                <span id="sidebar-me-total" class="font-bold text-olive">₱0</span>
+              </div>
+              <div class="flex justify-between text-espresso/80">
+                <span>Date Total</span>
+                <span id="sidebar-date-total" class="font-bold text-terracotta">₱0</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-2 border-t border-dashed border-espresso/20">
+                <span class="font-serif text-lg font-bold text-espresso">Subtotal</span>
+                <span id="sidebar-subtotal" class="font-serif text-2xl font-bold text-espresso">₱0</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-espresso/70">
+                <span>Est. Calories</span>
+                <span id="sidebar-total-kcal" class="font-semibold">0 kcal</span>
+              </div>
+              <div id="sidebar-kcal-breakdown" class="hidden flex items-center justify-between text-[10.5px] text-espresso/60">
+                <span id="sidebar-me-kcal">Me: 0 kcal</span>
+                <span id="sidebar-date-kcal">Date: 0 kcal</span>
+              </div>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="clearOrder()" class="px-3.5 py-2.5 rounded-xl border border-espresso/20 text-xs font-semibold text-espresso/80 hover:bg-parchment transition cursor-pointer">
+                Clear
+              </button>
+              <button type="button" onclick="simulateTableOrder()" class="flex-1 py-2.5 px-4 rounded-xl bg-olive hover:bg-espresso text-parchment text-xs font-semibold shadow-sm transition active:scale-95 cursor-pointer">
+                Save Coffee Date List
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Editorial Quote Sign-Off Card: Tab 1 -->
+      <div class="quote-stationery-card text-center space-y-3">
+        <!-- Cozy ceramic coffee mug with gentle heart steam swirl -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#2C221E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="mx-auto" aria-hidden="true">
+          <path d="M9 17 H24 V24.5 C24 27.5 21.5 29.5 18.5 29.5 H14.5 C11.5 29.5 9 27.5 9 24.5 V17 Z"/>
+          <path d="M24 19.5 H26.2 C27.8 19.5 29 20.7 29 22.3 C29 23.9 27.8 25.1 26.2 25.1 H24"/>
+          <line x1="7" y1="30" x2="26" y2="30" stroke="#6D7448"/>
+          <path d="M16.5 14 C16.5 11.8 13.5 10.6 13.5 8.5 C13.5 7 14.7 6 15.8 6.8 C16.2 7.1 16.5 7.5 16.5 7.5 C16.5 7.5 16.8 7.1 17.2 6.8 C18.3 6 19.5 7 19.5 8.5 C19.5 10.6 16.5 11.8 16.5 14 Z" stroke="#6D7448"/>
+        </svg>
+        <p class="font-editorial italic text-xl sm:text-2xl text-espresso max-w-2xl mx-auto leading-relaxed">
+          “Come for the warmth in your cup, stay for the quiet you didn't know you needed.”
+        </p>
+        <div class="flex items-center justify-center gap-3" aria-hidden="true">
+          <span class="w-10 h-px bg-olive/35"></span>
+          <svg class="w-4 h-4 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20 C12 13, 17 8, 21 5 C17 4, 11 6, 8 11 C6 14, 7 18, 12 20 Z"/>
+            <path d="M12 20 L12 12"/>
+          </svg>
+          <span class="w-10 h-px bg-olive/35"></span>
+        </div>
+        <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-olive">
+          Brew &amp; Bloom Cafe · Maginhawa St., QC
+        </p>
+      </div>
+
+      <!-- Next Tab Flow Button: Tab 1 -> Tab 2 -->
+      <div class="next-tab-row">
+        <button type="button" onclick="goToNextTab('social')" class="next-tab-btn">
+          PEEK OUR FEED →
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: SOCIAL GRID (iPhone Mockup + External Barista Chat)
+         ===================================================================== -->
+    <section id="tab-social" class="tab-panel hidden space-y-6" onclick="handlePhoneBackdropClick(event)">
+      <div class="text-center max-w-2xl mx-auto space-y-2.5">
+        <div>
+          <span class="torn-paper-heading font-anton text-sm sm:text-base tracking-[0.14em] uppercase">
+            <span class="torn-paper-strip-bg" aria-hidden="true"></span>
+            <span class="torn-paper-heading-text">INTERACTIVE FEED</span>
+          </span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">@brewandbloomcafe</h2>
+        <div class="flex justify-center pt-1">
+          <span class="menu-photo-hint-pill" style="white-space: normal; text-align: center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Tap any square to open the post inside the phone, or message our live barista concierge beside it.</span>
+          </span>
+        </div>
+      </div>
+
+      <div id="ig-iphone-stage">
+        <!-- iPhone Bezel -->
+        <div id="ig-iphone-bezel" class="w-full max-w-[340px] h-[580px] rounded-[42px] bg-espresso p-3 shadow-2xl border-4 border-espresso/80 flex flex-col">
+          <div class="w-24 h-5 bg-espresso rounded-b-2xl mx-auto -mt-1 mb-1 flex items-center justify-center">
+            <span class="w-10 h-1 rounded-full bg-parchment/20"></span>
+          </div>
+
+          <div class="flex-1 bg-white rounded-[30px] overflow-hidden flex flex-col relative">
+            <!-- Profile 9-Grid View -->
+            <div id="ig-phone-profile-view" class="flex-1 flex flex-col overflow-y-auto no-scrollbar">
+              <div class="px-4 py-3 border-b border-espresso/10 flex items-center justify-between">
+                <span class="font-bold text-xs text-espresso">brewandbloomcafe</span>
+                <span class="text-[10px] text-espresso/60">Instagram</span>
+              </div>
+              <div class="p-4 flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-olive/40 flex-shrink-0 bg-parchment">
+                  <img src="https://i.postimg.cc/nL4fQkrk/brew-and-bloom-logo-icon.jpg" alt="Brew & Bloom" class="w-full h-full object-cover scale-125">
+                </div>
+                <div class="flex-1 grid grid-cols-3 text-center text-xs">
+                  <div><p class="font-bold text-espresso">9</p><p class="text-[10px] text-espresso/60">Posts</p></div>
+                  <div><p class="font-bold text-espresso">2.4K</p><p class="text-[10px] text-espresso/60">Followers</p></div>
+                  <div><p class="font-bold text-espresso">18</p><p class="text-[10px] text-espresso/60">Following</p></div>
+                </div>
+              </div>
+              <div class="px-4 pb-3 space-y-2">
+                <div>
+                  <p class="font-bold text-xs text-espresso">Brew &amp; Bloom Cafe</p>
+                  <p class="text-[11px] text-espresso/75 leading-snug">Slow mornings, warm pastries &amp; specialty coffee. Maginhawa St., QC ☕🌿</p>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="ig-follow-btn" onclick="toggleIgFollow()" class="flex-1 py-1.5 rounded-lg bg-beigeCard text-espresso text-xs font-semibold transition cursor-pointer">Following</button>
+                  <button type="button" id="ig-message-trigger-btn" onclick="openExternalConciergeChat()" class="flex-1 py-1.5 rounded-lg bg-beigeCard text-espresso text-xs font-semibold transition cursor-pointer">Message</button>
+                </div>
+              </div>
+              <div id="ig-grid-container" class="grid grid-cols-3 gap-0.5 bg-white"></div>
+            </div>
+
+            <!-- In-Phone Post Viewer -->
+            <div id="ig-phone-post-view" style="display: none;" class="flex-1 flex flex-col overflow-y-auto no-scrollbar bg-white">
+              <div class="px-3 py-2.5 border-b border-espresso/10 flex items-center justify-between sticky top-0 bg-white z-10">
+                <button type="button" onclick="closeInPhonePost()" class="text-xs font-bold text-espresso cursor-pointer">← Back</button>
+                <span id="ig-post-counter" class="text-[10px] font-semibold text-espresso/60">1 / 9</span>
+                <span class="w-10"></span>
+              </div>
+              <div id="ig-post-image-box" class="w-full aspect-square bg-beigeCard flex items-center justify-center"></div>
+              <div class="p-3 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <button type="button" id="ig-like-btn" onclick="toggleCurrentPostLike()" class="cursor-pointer">
+                      <svg id="ig-like-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </button>
+                    <button type="button" onclick="focusPostCommentInput()" class="cursor-pointer">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </button>
+                    <button type="button" onclick="shareCurrentPost()" class="cursor-pointer">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                  </div>
+                  <button type="button" onclick="toggleCurrentPostSave()" class="cursor-pointer">
+                    <svg id="ig-save-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                <p id="ig-post-likes-text" class="font-bold text-espresso"></p>
+                <p class="text-espresso/90 leading-snug"><span class="font-bold mr-1">brewandbloomcafe</span><span id="ig-post-caption-text"></span></p>
+                <p id="ig-post-hashtags-text" class="text-[11px] text-olive"></p>
+                <div id="ig-post-comments-list" class="space-y-1 pt-1 border-t border-espresso/10"></div>
+                <form onsubmit="submitPostComment(event)" class="flex gap-1.5 pt-2">
+                  <input id="ig-comment-input" type="text" placeholder="Add a comment..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-beigeCard/60 text-xs focus:outline-none">
+                  <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-olive text-parchment font-semibold text-xs cursor-pointer">Post</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- External Live Barista Concierge Chat Card -->
+        <div id="ig-external-chat-card" style="display: none;">
+          <div class="px-4 py-3 bg-olive text-parchment flex items-center justify-between">
+            <div>
+              <p class="font-serif font-bold text-sm">Barista Concierge</p>
+              <p class="text-[10px] text-parchment/80">Replies instantly · Maginhawa St.</p>
+            </div>
+            <button type="button" onclick="closeExternalConciergeChat()" class="w-7 h-7 rounded-full bg-parchment/20 hover:bg-parchment/30 text-xs font-bold cursor-pointer">✕</button>
+          </div>
+          <div id="ig-dm-messages" class="flex-1 p-3.5 overflow-y-auto space-y-2.5 bg-parchment/40"></div>
+          <div class="px-3 py-2 flex flex-wrap gap-1.5 border-t border-espresso/10 bg-white">
+            <button type="button" onclick="sendDmQuickReply('Best-seller?')" class="px-2.5 py-1 rounded-full bg-beigeCard text-[10px] font-semibold text-espresso cursor-pointer">Best-seller?</button>
+            <button type="button" onclick="sendDmQuickReply('Buy 1 Take 1 promo?')" class="px-2.5 py-1 rounded-full bg-beigeCard text-[10px] font-semibold text-espresso cursor-pointer">B1T1 Promo?</button>
+            <button type="button" onclick="sendDmQuickReply('Study Wi-Fi?')" class="px-2.5 py-1 rounded-full bg-beigeCard text-[10px] font-semibold text-espresso cursor-pointer">Wi-Fi?</button>
+          </div>
+          <form onsubmit="submitDmMessage(event)" class="p-2.5 border-t border-espresso/10 flex gap-2 bg-white">
+            <input id="ig-dm-input" type="text" placeholder="Ask us anything..." class="flex-1 px-3 py-2 rounded-xl bg-beigeCard/60 text-xs focus:outline-none">
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-espresso text-parchment text-xs font-semibold cursor-pointer">Send</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial Quote Sign-Off Card: Tab 2 -->
+      <div class="quote-stationery-card text-center space-y-3">
+        <!-- Two warm coffee cups clinking together with soft rising steam ribbons -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#2C221E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="mx-auto" aria-hidden="true">
+          <g transform="rotate(-12 12 23)">
+            <path d="M6 17 H16 V24.5 C16 26.8 14.2 28.5 12 28.5 H10 C7.8 28.5 6 26.8 6 24.5 V17 Z"/>
+            <path d="M6 19.5 H4.4 C3.2 19.5 2.5 20.4 2.5 21.5 C2.5 22.6 3.2 23.5 4.4 23.5 H6"/>
+          </g>
+          <g transform="rotate(12 24 23)">
+            <path d="M20 17 H30 V24.5 C30 26.8 28.2 28.5 26 28.5 H24 C21.8 28.5 20 26.8 20 24.5 V17 Z"/>
+            <path d="M30 19.5 H31.6 C32.8 19.5 33.5 20.4 33.5 21.5 C33.5 22.6 32.8 23.5 31.6 23.5 H30"/>
+          </g>
+          <path d="M12.5 12 C11.5 10.2 13.5 9 12.5 7.2" stroke="#6D7448"/>
+          <path d="M23.5 12 C22.5 10.2 24.5 9 23.5 7.2" stroke="#6D7448"/>
+          <path d="M18 11 V8.2" stroke="#6D7448"/>
+        </svg>
+        <p class="font-editorial italic text-xl sm:text-2xl text-espresso max-w-2xl mx-auto leading-relaxed">
+          “Little moments of stillness, warm mugs, and people who feel like home.”
+        </p>
+        <div class="flex items-center justify-center gap-3" aria-hidden="true">
+          <span class="w-10 h-px bg-olive/35"></span>
+          <svg class="w-4 h-4 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20 C12 13, 17 8, 21 5 C17 4, 11 6, 8 11 C6 14, 7 18, 12 20 Z"/>
+            <path d="M12 20 L12 12"/>
+          </svg>
+          <span class="w-10 h-px bg-olive/35"></span>
+        </div>
+        <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-olive">
+          Brew &amp; Bloom Cafe · Maginhawa St., QC
+        </p>
+      </div>
+
+      <!-- Next Tab Flow Button: Tab 2 -> Tab 3 -->
+      <div class="next-tab-row">
+        <button type="button" onclick="goToNextTab('events')" class="next-tab-btn">
+          CATCH THE PERKS →
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: EVENTS & PROMOS
+         ===================================================================== -->
+    <section id="tab-events" class="tab-panel hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2.5">
+        <div>
+          <span class="torn-paper-heading font-anton text-sm sm:text-base tracking-[0.14em] uppercase">
+            <span class="torn-paper-strip-bg" aria-hidden="true"></span>
+            <span class="torn-paper-heading-text">PERKS &amp; GATHERINGS</span>
+          </span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Events &amp; Promos</h2>
+        <div class="flex justify-center pt-1">
+          <span class="menu-photo-hint-pill" style="white-space: normal; text-align: center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0" aria-hidden="true">
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+              <path d="M13 5v2"></path>
+              <path d="M13 17v2"></path>
+              <path d="M13 11v2"></path>
+            </svg>
+            <span>Unlock your Friday voucher or reserve a candlelit table for Acoustic Night.</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2" style="gap: 24px; align-items: stretch;">
+        <!-- Buy 1 Take 1 Torn Voucher Card -->
+        <div class="torn-voucher rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-5" style="padding-top: 32px; text-align: left;">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+            <div style="flex: 1; min-width: 0; text-align: left;">
+              <span class="px-2.5 py-1 rounded-full bg-terracotta/15 text-terracotta font-bold uppercase leading-none" style="white-space: nowrap; font-size: 11px; letter-spacing: 0.08em; margin-bottom: 10px; display: inline-block;">Every Friday · 10 AM – 6 PM</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight">Buy 1 Take 1</h3>
+              <p class="font-editorial italic text-lg sm:text-xl text-olive font-semibold mt-0.5">Iced Americano</p>
+              <p class="text-xs sm:text-sm text-espresso/80 leading-relaxed mt-2">
+                Bring your favorite coffee buddy along Maginhawa St. Tap below to unlock your digital counter stamp and claim two chilled double-shot Americanos for the price of one.
+              </p>
+            </div>
+            <div class="overflow-hidden border border-espresso/12 bg-parchment shadow-sm self-start" style="width: 140px; height: 140px; flex-shrink: 0; border-radius: 14px;">
+              <img src="https://i.postimg.cc/pXPnsXt9/Buy-1-take-1-Iced-Americano.jpg" alt="Buy 1 Take 1 Iced Americano" class="w-full h-full block object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/EBE4D5/2C221E?text=Buy+1+Take+1+Iced+Americano';">
+            </div>
+          </div>
+          <div id="voucher-action-area">
+            <button type="button" onclick="claimVoucher()" class="w-full py-3 px-5 rounded-xl bg-olive hover:bg-espresso text-parchment font-bold text-xs sm:text-sm transition active:scale-95 shadow-md cursor-pointer">
+              Claim Digital Counter Stamp
+            </button>
+          </div>
+        </div>
+
+        <!-- Acoustic Night Promo & RSVP Card -->
+        <div class="rounded-3xl bg-darkVenue text-parchment border border-warmGold/30 shadow-xl p-6 sm:p-8 flex flex-col justify-between gap-5" style="padding-top: 32px; text-align: left;">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+            <div style="flex: 1; min-width: 0; text-align: left;">
+              <span class="font-bold uppercase text-warmGold leading-none" style="white-space: nowrap; font-size: 11px; letter-spacing: 0.08em; margin-bottom: 10px; display: inline-block;">Live Music · May 27 · 7:00 PM</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Acoustic Night</h3>
+              <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed mt-2">Soft indie sets, warm candlelight, and late-night espresso tonics.</p>
+            </div>
+            <div class="overflow-hidden border border-warmGold/25 bg-black/20 shadow-sm self-start" style="width: 140px; height: 140px; flex-shrink: 0; border-radius: 14px;">
+              <img src="https://i.postimg.cc/HsT76sCt/Acoustic-Night.jpg" alt="Acoustic Night" class="w-full h-full block object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1E1815/D4A86A?text=Acoustic+Night';">
+            </div>
+          </div>
+          <div id="acoustic-rsvp-container">
+            <form onsubmit="submitAcousticRsvp(event)" class="space-y-3">
+              <p class="text-xs uppercase tracking-widest text-warmGold font-semibold">Reserve your seat now!</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input type="text" id="rsvp-name" required placeholder="Your Name" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-parchment/10 border border-parchment/20 text-parchment placeholder-parchment/50 text-xs sm:text-sm focus:outline-none focus:border-warmGold">
+                <select id="rsvp-guests" class="px-3 py-2.5 rounded-xl bg-darkVenue border border-parchment/20 text-parchment text-xs sm:text-sm focus:outline-none focus:border-warmGold">
+                  <option value="1 Guest">1 Seat</option>
+                  <option value="2 Guests" selected>2 Seats (Date)</option>
+                  <option value="3 Guests">3 Seats</option>
+                  <option value="4 Guests">4 Seats (Table)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-3 px-5 rounded-xl bg-warmGold hover:bg-warmGold/90 text-darkVenue font-bold text-xs sm:text-sm transition active:scale-95 shadow-md cursor-pointer">
+                Confirm Table Reservation
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial Quote Sign-Off Card: Tab 3 -->
+      <div class="quote-stationery-card text-center space-y-3">
+        <!-- Minimalist acoustic guitar silhouette with floating musical note and small olive leaf -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#2C221E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="mx-auto" aria-hidden="true">
+          <g transform="rotate(38 17 20)">
+            <path d="M13 21 C11 21 9.5 22.8 9.5 25 C9.5 28 11.8 30 15.5 30 C19.2 30 21.5 28 21.5 25 C21.5 22.8 20 21 18 21 C18.8 20 19.2 18.8 19 17.5 C18.7 15.5 17.2 14.5 15.5 14.5 C13.8 14.5 12.3 15.5 12 17.5 C11.8 18.8 12.2 20 13 21 Z"/>
+            <circle cx="15.5" cy="21" r="2"/>
+            <line x1="15.5" y1="14.5" x2="15.5" y2="5.5"/>
+            <line x1="13.8" y1="5.5" x2="17.2" y2="5.5"/>
+          </g>
+          <path d="M27.5 13.5 V7.5 L31 6.5" stroke="#6D7448"/>
+          <circle cx="25.8" cy="13.8" r="1.6" stroke="#6D7448"/>
+          <path d="M7.5 13 C7.5 9.8 10 8.5 11.8 8.5 C11.8 11.2 10.2 13 7.5 13 Z" stroke="#6D7448"/>
+        </svg>
+        <p class="font-editorial italic text-xl sm:text-2xl text-espresso max-w-2xl mx-auto leading-relaxed">
+          “Save a seat for slow evenings, soft melodies, and unhurried company.”
+        </p>
+        <div class="flex items-center justify-center gap-3" aria-hidden="true">
+          <span class="w-10 h-px bg-olive/35"></span>
+          <svg class="w-4 h-4 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20 C12 13, 17 8, 21 5 C17 4, 11 6, 8 11 C6 14, 7 18, 12 20 Z"/>
+            <path d="M12 20 L12 12"/>
+          </svg>
+          <span class="w-10 h-px bg-olive/35"></span>
+        </div>
+        <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-olive">
+          Brew &amp; Bloom Cafe · Maginhawa St., QC
+        </p>
+      </div>
+
+      <!-- Next Tab Flow Button: Tab 3 -> Tab 4 -->
+      <div class="next-tab-row">
+        <button type="button" onclick="goToNextTab('facts')" class="next-tab-btn">
+          SPILL THE BEANS →
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: COFFEE FACTS CAROUSEL
+         ===================================================================== -->
+    <section id="tab-facts" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-olive block mb-1">Brew Science</span>
+          <h2 class="torn-paper-heading font-serif text-3xl font-bold">
+            <span class="torn-paper-strip-bg" aria-hidden="true"></span>
+            <span class="torn-paper-heading-text">24 Coffee Facts</span>
+          </h2>
+          <p class="font-anton" style="color: rgba(44, 34, 30, 0.72); font-size: 21.75px; letter-spacing: 0.04em; margin-top: 8px; margin-bottom: 0;">
+            24 reasons to romanticize your daily caffeine fix.
+          </p>
+        </div>
+        <span id="fact-counter-pill" class="px-3.5 py-1.5 rounded-full bg-beigeCard border border-espresso/15 text-xs font-bold text-espresso">01 / 24</span>
+      </div>
+
+      <div class="fact-book-viewport">
+        <div id="fact-card-stage" class="rounded-3xl overflow-hidden border border-espresso/15 shadow-lg bg-beigeCard"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="prevFact()" class="px-4 py-2 rounded-full bg-beigeCard hover:bg-olive hover:text-parchment text-espresso text-xs font-bold transition cursor-pointer flex-shrink-0">← Previous</button>
+        <div id="fact-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-2 py-1 max-w-full"></div>
+        <button type="button" onclick="nextFact()" class="px-4 py-2 rounded-full bg-espresso hover:bg-olive text-parchment text-xs font-bold transition cursor-pointer flex-shrink-0">Next →</button>
+      </div>
+
+      <!-- Bottom Editorial Quote Sign-Off Card: Tab 4 -->
+      <div class="quote-stationery-card text-center space-y-3">
+        <!-- Slender botanical coffee branch with two leaves and small coffee berries -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#2C221E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="mx-auto" aria-hidden="true">
+          <path d="M7 29 C13 22 21 15 29 7"/>
+          <path d="M16 19 C11 17 9 13 10.5 9.5 C14 10 17.5 13 16 19 Z" stroke="#6D7448"/>
+          <path d="M21 15 C25 16.5 28 20 27.5 23.5 C24 23.5 20.5 20.5 21 15 Z" stroke="#6D7448"/>
+          <circle cx="14.5" cy="23.5" r="2.2" stroke="#2C221E"/>
+          <circle cx="19.5" cy="22.5" r="1.9" stroke="#6D7448"/>
+          <circle cx="23.5" cy="11.5" r="1.9" stroke="#2C221E"/>
+        </svg>
+        <p class="font-editorial italic text-xl sm:text-2xl text-espresso max-w-2xl mx-auto leading-relaxed">
+          “Slow down, take a sip, and let the simple things remind you to breathe.”
+        </p>
+        <div class="flex items-center justify-center gap-3" aria-hidden="true">
+          <span class="w-10 h-px bg-olive/35"></span>
+          <svg class="w-4 h-4 text-olive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20 C12 13, 17 8, 21 5 C17 4, 11 6, 8 11 C6 14, 7 18, 12 20 Z"/>
+            <path d="M12 20 L12 12"/>
+          </svg>
+          <span class="w-10 h-px bg-olive/35"></span>
+        </div>
+        <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-olive">
+          Brew &amp; Bloom Cafe · Maginhawa St., QC
+        </p>
+      </div>
+
+      <!-- Next Tab Flow Button: Tab 4 -> Tab 1 -->
+      <div class="next-tab-row">
+        <button type="button" onclick="goToNextTab('menu')" class="next-tab-btn">
+          BACK TO THE MENU ↑
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       TAP-TO-PREVIEW MENU ITEM MODAL
+       ===================================================================== -->
+  <div id="menu-preview-modal" onclick="handlePreviewModalBackdrop(event)" class="fixed inset-0 bg-espresso/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-md rounded-3xl bg-parchment border border-espresso/15 shadow-2xl overflow-hidden flex flex-col">
+      <button type="button" onclick="closeMenuPreviewModal()" aria-label="Close preview" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-parchment/90 hover:bg-espresso hover:text-parchment text-espresso font-bold text-sm flex items-center justify-center shadow-sm transition cursor-pointer">
+        ✕
+      </button>
+
+      <!-- Enlarged Photo Frame -->
+      <div class="w-full h-64 sm:h-72 bg-beigeCard/70 flex items-center justify-center overflow-hidden border-b border-espresso/10">
+        <img id="preview-modal-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Item Details -->
+      <div class="p-6 space-y-3">
+        <div>
+          <span id="preview-modal-category" class="text-[10px] font-bold uppercase tracking-[0.2em] text-terracotta"></span>
+          <h3 id="preview-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight mt-0.5"></h3>
+          <p id="preview-modal-tagline" class="font-editorial italic text-base text-olive font-semibold mt-0.5"></p>
+        </div>
+
+        <!-- Price + Subtle Nutrition Pill -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+          <span id="preview-modal-price" class="px-3 py-1 rounded-full bg-espresso text-parchment font-serif font-bold text-base"></span>
+          <span id="preview-modal-kcal" style="background: rgba(109, 116, 72, 0.12); color: #4A5031; border: 1px solid rgba(109, 116, 72, 0.28);" class="px-3 py-1 rounded-full text-xs font-semibold"></span>
+        </div>
+
+        <p id="preview-modal-notes" class="text-xs sm:text-sm text-espresso/80 leading-relaxed pt-1"></p>
+
+        <button type="button" id="preview-modal-add-btn" class="mt-2 w-full py-3 px-4 rounded-2xl bg-olive hover:bg-espresso text-parchment text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95 cursor-pointer">
+          + Add to Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DIGITAL CAFE ORDER DISPLAY TICKET MODAL
+       ===================================================================== -->
+  <div id="order-ticket-modal" onclick="handleOrderTicketBackdrop(event)" class="fixed inset-0 bg-espresso/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-sm rounded-3xl bg-parchment border border-espresso/15 shadow-2xl overflow-hidden flex flex-col">
+      <button type="button" onclick="closeOrderTicketModal()" aria-label="Close ticket" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-beigeCard hover:bg-espresso hover:text-parchment text-espresso font-bold text-xs flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="p-6 space-y-4">
+        <div class="text-center space-y-0.5">
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-olive">Brew &amp; Bloom Cafe</span>
+          <h3 class="font-serif text-2xl font-bold text-espresso">Digital Pickup Ticket</h3>
+        </div>
+
+        <!-- High-Contrast Digital Counter Number Readout -->
+        <div style="background: #2C221E; color: #FAF6EE; border-radius: 12px; padding: 16px; text-align: center;" class="space-y-2 shadow-inner border border-warmGold/25">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-olive/25 border border-warmGold/40 text-[10px] font-bold uppercase tracking-[0.14em] text-warmGold">
+            <span class="w-2 h-2 rounded-full bg-warmGold animate-pulse"></span>
+            <span>BREWING YOUR ORDER</span>
+          </div>
+          <p id="ticket-order-number" style="font-family: monospace; font-size: 32px; font-weight: 800; letter-spacing: 0.1em; color: #F2EDE2;" class="leading-none py-1">#BB-024</p>
+          <p class="text-[11px] text-parchment/75">Show this ticket at the Maginhawa counter</p>
+        </div>
+
+        <!-- Itemized Receipt Summary -->
+        <div class="rounded-2xl bg-beigeCard/70 border border-dashed border-espresso/20 p-4 space-y-2.5">
+          <div id="ticket-items-list" class="max-h-48 overflow-y-auto space-y-2 pr-1 text-xs"></div>
+          <div class="border-t border-dashed border-espresso/20 pt-2.5 space-y-1 text-xs">
+            <div class="flex items-center justify-between text-espresso/75">
+              <span>Me / Date Split</span>
+              <span id="ticket-split-summary" class="font-semibold">Me ₱0 · Date ₱0</span>
+            </div>
+            <div class="flex items-baseline justify-between pt-1">
+              <span class="font-serif text-base font-bold text-espresso">Total</span>
+              <span id="ticket-total-price" class="font-serif text-xl font-bold text-olive">₱0</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-espresso/65">
+              <span>Estimated Energy</span>
+              <span id="ticket-total-kcal" class="font-semibold">0 kcal</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="ticket-copy-note" class="text-[10.5px] text-center text-olive font-medium">Summary copied to your clipboard ✓</p>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="closeOrderTicketModal()" class="px-4 py-2.5 rounded-xl border border-espresso/20 text-xs font-semibold text-espresso hover:bg-beigeCard transition cursor-pointer">
+            Keep Editing
+          </button>
+          <button type="button" onclick="startNewOrder()" class="flex-1 py-2.5 px-4 rounded-xl bg-olive hover:bg-espresso text-parchment text-xs font-semibold shadow-sm transition active:scale-95 cursor-pointer">
+            New Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 pointer-events-none transform translate-y-24 opacity-0 transition-all duration-300">
+    <div class="bg-espresso text-parchment px-4 py-3 rounded-2xl shadow-lg border border-warmGold/30 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-warmGold"></span>
+      <span id="toast-message">Added to your coffee date tray!</span>
+    </div>
+  </div>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t border-espresso/10 bg-beigeCard/60 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif font-bold text-lg text-espresso whitespace-nowrap">
+          BREW &amp; BLOOM <span class="font-script font-normal text-2xl text-olive">Cafe</span>
+        </p>
+        <p class="text-xs text-espresso/70 mt-0.5">Open Daily: 8 AM – 10 PM · @brewandbloomcafe</p>
+      </div>
+      <p class="font-editorial italic text-base text-espresso/80">“Take life one sip at a time.”</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    // SINGLE-SPOT MENU PHOTO URLS — Paste your 26 direct .jpg/.png image links inside the quotes below
+    const MENU_PHOTO_URLS = {
+      // Signature Coffee
+      "Espresso": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/espresso.jpg",
+      "Americano": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/americano.jpg",
+      "Cafe Latte": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Cafe.Latte.jpg",
+      "Cappuccino": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/cappuccino.jpg",
+      "Flat White": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/flat.white.jpg",
+      "Mocha": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/mocha.jpg",
+      "Caramel Macchiato": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/caramel.macchiato.jpg",
+      "Hazelnut Latte": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/hazelnut.latte.jpg",
+
+      // Specialty Drinks
+      "Caramel Latte": "https://i.postimg.cc/yd45nHqH/caramel-latte.jpg",
+      "Matcha Latte": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Matcha.Latte.jpg",
+      "Spanish Latte": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Spanish.latte.jpg",
+      "Hokkaido Milk Tea": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Hokkaido.Milk.Tea.jpg",
+      "Brown Sugar Latte": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/brown.sugar.latte.jpg",
+      "Dirty Matcha": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Dirty.matcha.jpg",
+
+      // Sandwich & Bites
+      "Ham & Cheese": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Ham.and.Cheese.jpg",
+      "Chicken Pesto": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Chicken.Pesto.jpg",
+      "Tuna Melt Panini": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Tuna.Melt.Panini.jpg",
+      "Truffle Fries": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Truffle.fries.jpg",
+      "Garlic Parmesan Wings": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Garlic.Parmesan.Wings.jpg",
+
+      // Pastries & Sweets
+      "Blueberry Cheesecake": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Blueberry.Cheesecake.jpg",
+      "Chocolate Fudge Cake": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Chocolate.fudge.cake.jpg",
+      "Classic Croissant": "https://i.postimg.cc/wBK0YQww/butter-croissant.jpg",
+      "Almond Croissant": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Almond.Croissant.jpg",
+      "Banana Bread": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Banana.Bread.jpg",
+
+      // Tea & Non-Coffee
+      "English Breakfast Tea": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/English.Breakfast.Tea.jpg",
+      "Chamomile Tea": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Chamomile.Tea.jpg",
+      "Honey Lemon Tea": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Honey.Lemon.Tea.jpg",
+      "Hot Chocolate": "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/Hot.Chocolate.jpg"
+    };
+
+    // SINGLE-SPOT REELS DATA — Paste your 3 direct .mp4 video URLs into `videoUrl` below
+    const CAFE_REELS = [
+      {
+        id: 1,
+        title: "Pure liquid serotonin.",
+        caption: "Romanticizing your weekday, one pour at a time.",
+        duration: "0:26",
+        views: "4.2K views",
+        posterUrl: "https://i.postimg.cc/yd45nHqH/caramel-latte.jpg",
+        videoUrl: "https://github.com/ciscolabitigan24-ctrl/bre/releases/download/v2.0/MORNING.BREW.ROUTINE_B.B_R1.mp4",
+        featuredItem: { name: "Caramel Latte", price: 169, category: "Specialty Drinks" }
+      },
+      {
+        id: 2,
+        title: "Soft-launch your focus.",
+        caption: "Romanticizing your weekday, one pour at a time.",
+        duration: "0:18",
+        views: "3.8K views",
+        posterUrl: "https://i.postimg.cc/SN01Wm4Q/Picture-7-Nine-Grid.png",
+        videoUrl: "https://github.com/ciscolabitigan24-ctrl/bre/releases/download/v2.0/STUDY.VIBES_B.B_R2.mp4",
+        featuredItem: { name: "Cafe Latte", price: 150, category: "Signature Coffee" }
+      },
+      {
+        id: 3,
+        title: "Sip your personality.",
+        caption: "Crafted fresh from bar to first sip.",
+        duration: "0:39",
+        views: "5.1K views",
+        posterUrl: "https://github.com/ciscolabitigan24-ctrl/brew-and-bloom-assetss/releases/download/v1.0/mocha.jpg",
+        videoUrl: "https://github.com/ciscolabitigan24-ctrl/bre/releases/download/v2.0/ORDER.WITH.ME_B.B_R3.mp4",
+        featuredItem: { name: "Mocha", price: 165, category: "Signature Coffee" }
+      }
+    ];
+
+    // Helper for clean warm-toned cafe fallback thumbnails
+    function getMenuItemImage(name) {
+      const customUrl = MENU_PHOTO_URLS[name];
+      if (customUrl && customUrl.trim() !== "") return customUrl;
+      const shortLabel = encodeURIComponent(name.split(" ").slice(0, 2).join("+"));
+      return `https://placehold.co/320x320/EBE4D5/2C221E?text=${shortLabel}`;
+    }
+
+    // 1. COMPLETE MENU DATA FROM PAGE 2 (Exact ₱ Prices, Corrected "Cappuccino" & Est. kcal)
+    const menuItems = [
+      // Signature Coffee
+      { name: "Espresso", price: 120, kcal: 5, category: "Signature Coffee", notes: "Rich, velvety double-shot extraction of 100% Arabica beans.", tagline: "Straight to the point.", tags: ["GF", "Vegan"] },
+      { name: "Americano", price: 130, kcal: 10, category: "Signature Coffee", notes: "Double espresso lengthened with hot or chilled filtered water.", tagline: "Zero fluff, pure focus.", tags: ["GF", "Vegan"] },
+      { name: "Cafe Latte", price: 150, kcal: 150, category: "Signature Coffee", notes: "Balanced espresso poured over silky steamed micro-foam milk.", tagline: "Your daily main-character fuel.", tags: ["GF", "D"] },
+      { name: "Cappuccino", price: 150, kcal: 120, category: "Signature Coffee", notes: "Classic equal parts bold espresso, steamed milk, and airy foam.", tagline: "Classic comfort in a cup.", tags: ["GF", "D"] },
+      { name: "Flat White", price: 155, kcal: 140, category: "Signature Coffee", notes: "Velvety micro-foam folded into a double ristretto base.", tagline: "Velvety, bold, no drama.", tags: ["GF", "D"] },
+      { name: "Mocha", price: 165, kcal: 260, category: "Signature Coffee", notes: "Dark Belgian cocoa melted into espresso and steamed milk.", tagline: "Chocolate therapy in sips.", tags: ["GF", "D"] },
+      { name: "Caramel Macchiato", price: 170, kcal: 240, category: "Signature Coffee", notes: "Vanilla-infused steamed milk marked with espresso & caramel.", tagline: "Sweet layers for slow mornings.", tags: ["GF", "D"] },
+      { name: "Hazelnut Latte", price: 170, kcal: 230, category: "Signature Coffee", notes: "Toasted Piedmont hazelnut notes blended with creamy espresso.", tagline: "Cozy, nutty, zero Sunday scaries.", tags: ["GF", "D", "N"] },
+
+      // Specialty Drinks
+      { name: "Caramel Latte", price: 169, kcal: 250, category: "Specialty Drinks", notes: "House spotlight: Smooth, sweet, irresistible golden caramel latte.", tagline: "Sweet enough to romanticize life.", tags: ["GF", "D"] },
+      { name: "Matcha Latte", price: 140, kcal: 190, category: "Specialty Drinks", notes: "Ceremonial-grade Uji green tea whisked with creamy milk.", tagline: "Calm energy, zero coffee jitters.", tags: ["GF", "D"] },
+      { name: "Spanish Latte", price: 160, kcal: 260, category: "Specialty Drinks", notes: "Bold espresso sweetened with caramelized condensed milk.", tagline: "Creamy, sweet, instant mood lift.", tags: ["GF", "D"] },
+      { name: "Hokkaido Milk Tea", price: 170, kcal: 290, category: "Specialty Drinks", notes: "Fragrant Assam black tea infused with roasted Hokkaido caramel.", tagline: "Silky, sweet, pure comfort.", tags: ["GF", "D"] },
+      { name: "Brown Sugar Latte", price: 180, kcal: 310, category: "Specialty Drinks", notes: "Torched muscovado brown sugar ribbons with chilled espresso.", tagline: "Caramelized bold espresso energy.", tags: ["GF", "D"] },
+      { name: "Dirty Matcha", price: 175, kcal: 210, category: "Specialty Drinks", notes: "Earthy ceremonial matcha layered with a hot double espresso shot.", tagline: "For days needing double battery.", tags: ["GF", "D"] },
+
+      // Pastries & Sweets
+      { name: "Blueberry Cheesecake", price: 180, kcal: 410, category: "Pastries & Sweets", notes: "Creamy vanilla bean cheesecake topped with wild blueberry compote.", tagline: "Creamy, tart, instant serotonin.", tags: ["D"] },
+      { name: "Chocolate Fudge Cake", price: 170, kcal: 450, category: "Pastries & Sweets", notes: "Decadent dark chocolate sponge with rich ganache frosting.", tagline: "Rich therapy in every forkful.", tags: ["D"] },
+      { name: "Classic Croissant", price: 90, kcal: 260, category: "Pastries & Sweets", notes: "Freshly baked daily. Flaky, golden French cultured butter layers.", tagline: "Flaky layers, slow-morning energy.", tags: ["D"] },
+      { name: "Almond Croissant", price: 120, kcal: 370, category: "Pastries & Sweets", notes: "Filled with sweet almond frangipane and toasted sliced almonds.", tagline: "Crunchy, nutty, extra-treat energy.", tags: ["D", "N"] },
+      { name: "Banana Bread", price: 85, kcal: 320, category: "Pastries & Sweets", notes: "Moist, warmly spiced loaf baked with ripe local lakatan bananas.", tagline: "Warm hug in slice form.", tags: ["Nut-Free"] },
+
+      // Sandwich & Bites
+      { name: "Ham & Cheese", price: 160, kcal: 380, category: "Sandwich & Bites", notes: "Smoked honey ham and melted cheddar on toasted brioche.", tagline: "Toasted nostalgia done right.", tags: ["D"] },
+      { name: "Chicken Pesto", price: 180, kcal: 460, category: "Sandwich & Bites", notes: "Herb-grilled chicken breast, basil pesto, and mozzarella.", tagline: "Savory, herby, lunch-break MVP.", tags: ["D", "N"] },
+      { name: "Tuna Melt Panini", price: 175, kcal: 440, category: "Sandwich & Bites", notes: "Creamy herb tuna salad pressed crisp with aged cheddar.", tagline: "Crispy, melty study fuel.", tags: ["D"] },
+      { name: "Truffle Fries", price: 120, kcal: 420, category: "Sandwich & Bites", notes: "Crispy shoestring potatoes tossed in white truffle oil & herbs.", tagline: "For \"just one bite\" lies.", tags: ["GF", "Vegan Opt."] },
+      { name: "Garlic Parmesan Wings", price: 220, kcal: 540, category: "Sandwich & Bites", notes: "Crispy golden wings glazed in roasted garlic & aged parmesan.", tagline: "Crispy, savory group staple.", tags: ["GF", "D"] },
+
+      // Tea & Non-Coffee
+      { name: "English Breakfast Tea", price: 120, kcal: 0, category: "Tea & Non-Coffee", notes: "Full-bodied, malty black tea leaves steeped in a warm pot.", tagline: "Gentle wake-up, classic reset.", tags: ["GF", "Vegan"] },
+      { name: "Chamomile Tea", price: 130, kcal: 0, category: "Tea & Non-Coffee", notes: "Calming whole chamomile blossoms with gentle floral honey notes.", tagline: "Unplug, unwind, breathe slow.", tags: ["GF", "Vegan", "Caffeine-Free"] },
+      { name: "Honey Lemon Tea", price: 140, kcal: 65, category: "Tea & Non-Coffee", notes: "Soothing citrus infusion sweetened with pure wildflower honey.", tagline: "Soothing reset for tired days.", tags: ["GF", "Caffeine-Free"] },
+      { name: "Hot Chocolate", price: 150, kcal: 290, category: "Tea & Non-Coffee", notes: "Velvety single-origin cacao steamed with creamy milk.", tagline: "Rainy-day comfort in a mug.", tags: ["GF", "D"] }
+    ];
+
+    // 2. INSTAGRAM 9-GRID DATA (Exact hosted image URLs, uncropped, no overlays)
+    const igPosts = [
+      {
+        id: 1,
+        title: "Brew & Bloom Intro",
+        imageUrl: "https://i.postimg.cc/nVqZWFcN/Picture-1-Nine-Grid.png",
+        likes: 184,
+        liked: false,
+        saved: false,
+        caption: "Slow mornings, warm pastries & specialty coffee in the heart of Maginhawa St., QC. Take life one sip at a time.",
+        hashtags: "#BrewAndBloomCafe #MaginhawaEats #QCCoffee",
+        comments: [
+          { user: "marga.sips", text: "My favorite cozy corner in QC! ☕" }
+        ]
+      },
+      {
+        id: 2,
+        title: "Latte Table Photo",
+        imageUrl: "https://i.postimg.cc/zDT5QzXP/Picture-2-Nine-Grid.png",
+        likes: 212,
+        liked: false,
+        saved: false,
+        caption: "Silky steamed milk meets house-made golden caramel. Our Caramel Latte is ready when you are.",
+        hashtags: "#CaramelLatte #SpecialtyCoffee #CoffeeDate",
+        comments: []
+      },
+      {
+        id: 3,
+        title: "Take Life One Sip Quote",
+        imageUrl: "https://i.postimg.cc/Gmx4nPLN/Picture-3-Nine-Grid.png",
+        likes: 165,
+        liked: false,
+        saved: false,
+        caption: "Flaky, golden French cultured butter layers—fresh out of the oven every single morning.",
+        hashtags: "#ButterCroissant #CafeBakery #SlowMornings",
+        comments: []
+      },
+      {
+        id: 4,
+        title: "Behind the Brew",
+        imageUrl: "https://i.postimg.cc/43phyC1s/Picture-4-Nine-Grid.png",
+        likes: 198,
+        liked: false,
+        saved: false,
+        caption: "Your daily main-character fuel, poured with balanced espresso and velvety micro-foam.",
+        hashtags: "#CafeLatte #LatteArt #BrewAndBloom",
+        comments: []
+      },
+      {
+        id: 5,
+        title: "Est. 2025 Center Crest",
+        imageUrl: "https://i.postimg.cc/Bv21bWCW/Picture-5-Nine-Grid.png",
+        likes: 243,
+        liked: false,
+        saved: false,
+        caption: "Calm energy, zero coffee jitters. Whisked fresh with ceremonial-grade Uji matcha.",
+        hashtags: "#MatchaLatte #MatchaLovers #QCCafes",
+        comments: []
+      },
+      {
+        id: 6,
+        title: "Caramel Latte ₱169",
+        imageUrl: "https://i.postimg.cc/d0GT3M9K/Picture-6-Nine-Grid.png",
+        likes: 229,
+        liked: false,
+        saved: false,
+        caption: "Bold espresso sweetened with caramelized condensed milk—instant mood lift in a cup.",
+        hashtags: "#SpanishLatte #IcedCoffee #Maginhawa",
+        comments: []
+      },
+      {
+        id: 7,
+        title: "Study Vibes",
+        imageUrl: "https://i.postimg.cc/vm56TRtj/Picture-7-Nine-Grid.png",
+        likes: 190,
+        liked: false,
+        saved: false,
+        caption: "Free Wi-Fi, warm lights, and quiet tables waiting for your next study or work session.",
+        hashtags: "#StudySpotQC #CafeWork #BrewAndBloom",
+        comments: []
+      },
+      {
+        id: 8,
+        title: "Buy 1 Take 1 Iced Americano",
+        imageUrl: "https://i.postimg.cc/bv12rXRy/Picture-8-Nine-Grid.png",
+        likes: 176,
+        liked: false,
+        saved: false,
+        caption: "Creamy vanilla bean cheesecake topped with wild blueberry compote. Pairs best with a hot Americano.",
+        hashtags: "#Cheesecake #SweetTreats #CafePH",
+        comments: []
+      },
+      {
+        id: 9,
+        title: "5 Coffee Facts",
+        imageUrl: "https://i.postimg.cc/fbY0y4vN/Picture-9-Nine-Grid.png",
+        likes: 204,
+        liked: false,
+        saved: false,
+        caption: "Dark Belgian cocoa melted into espresso and steamed milk—chocolate therapy in sips.",
+        hashtags: "#Mocha #CoffeeAndChocolate #BrewAndBloomCafe",
+        comments: []
+      }
+    ];
+
+    // 3. 24 COFFEE FACTS + OUTRO CARD DATA
+    const coffeeFacts = [
+      {
+        num: "01",
+        headline: "Cold brew is 67% less acidic.",
+        subtext: "That's why it's smoother on your stomach!",
+        detail: "Steeping coarse grounds in cool water for 16–20 hours extracts sweet chocolatey notes without releasing bitter, high-acid oils.",
+        icon: "coldbrew"
+      },
+      {
+        num: "02",
+        headline: "Arabica beans are smoother & sweeter.",
+        subtext: "Perfect for balanced and rich flavor.",
+        detail: "Grown at high altitudes, 100% Arabica beans contain nearly twice the natural sugars and aromatic lipids of Robusta beans.",
+        icon: "arabica"
+      },
+      {
+        num: "03",
+        headline: "Fresh grind = better flavor.",
+        subtext: "Grind just before brewing for the best taste.",
+        detail: "Within 15 minutes of grinding, coffee loses up to 60% of its volatile aromatics. We grind every single shot to order.",
+        icon: "grinder"
+      },
+      {
+        num: "04",
+        headline: "Light roasts have slightly more caffeine.",
+        subtext: "Roasting longer burns off density—making light roasts brighter and subtly stronger per scoop.",
+        detail: "Because beans expand and lose mass as they roast darker, measuring by scoop gives light-roasted beans a gentle caffeine edge alongside vibrant citrus notes.",
+        icon: "roast"
+      },
+      {
+        num: "05",
+        headline: "Coffee is actually a fruit seed.",
+        subtext: "Every coffee bean starts inside a bright red \"coffee cherry\" before it's washed and roasted.",
+        detail: "Beneath the sweet crimson skin and honeyed mucilage of the coffee cherry sit two paired seeds—connecting every cup back to its botanical orchard roots.",
+        icon: "cherry"
+      },
+      {
+        num: "06",
+        headline: "Water makes up 98% of your cup.",
+        subtext: "Filtered, balanced water unlocks sweeter notes and keeps your brew from tasting flat.",
+        detail: "Our triple-filtered brewing water preserves balanced magnesium and calcium minerals that bind to delicate floral and caramel compounds.",
+        icon: "water"
+      },
+      {
+        num: "07",
+        headline: "The 'bloom' releases trapped gas.",
+        subtext: "That foamy bubble at the start of a pour-over releases CO₂ for a cleaner, sweeter extraction.",
+        detail: "Freshly roasted beans hold carbon dioxide that repels hot water. Letting the grounds bloom for 30 seconds unlocks uniform sweetness.",
+        icon: "bloom"
+      },
+      {
+        num: "08",
+        headline: "Store beans airtight, never in the fridge.",
+        subtext: "Moisture and fridge odors dull delicate aromatics—keep beans in a cool, opaque canister instead.",
+        detail: "Coffee beans are porous and absorb surrounding smells rapidly. An airtight seal at room temperature keeps them tasting vibrant.",
+        icon: "jar"
+      },
+      {
+        num: "09",
+        headline: "Espresso actually has less caffeine than drip.",
+        subtext: "Bold taste doesn't always mean a stronger jolt.",
+        detail: "A standard 30 ml espresso shot holds about 63 mg of caffeine, while a full 240 ml mug of brewed coffee packs around 95–120 mg.",
+        icon: "roast"
+      },
+      {
+        num: "10",
+        headline: "Coffee beans grow in the \"Bean Belt.\"",
+        subtext: "Almost all coffee comes from one tropical strip around the globe.",
+        detail: "Located between the Tropics of Cancer and Capricorn, this region gives coffee trees the steady warmth, rainfall, and volcanic soil they love.",
+        icon: "arabica"
+      },
+      {
+        num: "11",
+        headline: "Decaf isn't 100% caffeine-free.",
+        subtext: "It still keeps a tiny whisper of energy.",
+        detail: "Swiss Water and CO₂ decaffeination remove about 97% of caffeine—leaving roughly 2–5 mg per cup, great for late-night sipping.",
+        icon: "water"
+      },
+      {
+        num: "12",
+        headline: "The scent of coffee can wake up your brain.",
+        subtext: "Sometimes the aroma does half the work.",
+        detail: "Simply inhaling freshly brewed coffee triggers subtle alertness cues before you even take your first sip.",
+        icon: "bloom"
+      },
+      {
+        num: "13",
+        headline: "Adding milk cools your coffee down slower.",
+        subtext: "A creamy latte actually holds its warmth longer.",
+        detail: "Milk's natural fats and proteins slightly slow down heat loss compared to plain black coffee in the same open mug.",
+        icon: "coldbrew"
+      },
+      {
+        num: "14",
+        headline: "Espresso shots are pulled in about 25–30 seconds.",
+        subtext: "Seconds matter for golden crema and balance.",
+        detail: "Too fast tastes sour and thin; too slow turns bitter. Our baristas dial in grind size every morning to hit that sweet spot.",
+        icon: "grinder"
+      },
+      {
+        num: "15",
+        headline: "Coffee was discovered by dancing goats.",
+        subtext: "Legend points to a 9th-century Ethiopian herder named Kaldi.",
+        detail: "After noticing his goats stayed lively all night munching bright red coffee cherries, local monks brewed the berries into the first energizing drink.",
+        icon: "cherry"
+      },
+      {
+        num: "16",
+        headline: "A \"flat white\" has thinner foam than a latte.",
+        subtext: "Silkier texture, stronger espresso punch.",
+        detail: "Made with a double ristretto and velvety micro-foam, a flat white lets the bold coffee flavor shine right through.",
+        icon: "roast"
+      },
+      {
+        num: "17",
+        headline: "Roast date beats expiration date.",
+        subtext: "Freshness peaks in the first few weeks.",
+        detail: "Whole beans usually taste their most vibrant between 7 and 30 days after roasting, while \"best before\" dates often stretch up to a year.",
+        icon: "jar"
+      },
+      {
+        num: "18",
+        headline: "Altitude shapes flavor.",
+        subtext: "Higher mountains grow brighter, sweeter beans.",
+        detail: "Cooler mountain air slows down cherry ripening, allowing complex notes of berries, jasmine, and caramel to develop naturally.",
+        icon: "arabica"
+      },
+      {
+        num: "19",
+        headline: "You can taste over 800 flavor compounds in coffee.",
+        subtext: "That's more aromatic notes than wine.",
+        detail: "Roasting caramelizes sugars and amino acids into hundreds of layered aromas—from toasted hazelnut and cocoa to citrus and honey.",
+        icon: "cherry"
+      },
+      {
+        num: "20",
+        headline: "Iced coffee and cold brew aren't the same.",
+        subtext: "One is flash-chilled; the other is slow-steeped.",
+        detail: "Iced coffee is brewed hot and poured over ice for a crisp, bright cup. Cold brew steeps in cool water for hours for smooth, low-acid richness.",
+        icon: "coldbrew"
+      },
+      {
+        num: "21",
+        headline: "Your coffee's acidity isn't the same as sourness.",
+        subtext: "In specialty coffee, \"acidity\" means lively brightness.",
+        detail: "It's the crisp sparkle that reminds you of green apple, orange peel, or sweet berries—not a harsh or unpleasant bite.",
+        icon: "water"
+      },
+      {
+        num: "22",
+        headline: "Rinsing your paper filter improves the taste.",
+        subtext: "One quick pour removes any papery note.",
+        detail: "Wetting the filter with hot water before brewing washes away stray pulp flavor and pre-warms your carafe for a sweeter cup.",
+        icon: "bloom"
+      },
+      {
+        num: "23",
+        headline: "The Philippines grows all four major coffee varieties.",
+        subtext: "Arabica, Robusta, Excelsa, and rare Liberica (Barako).",
+        detail: "From misty Cordillera highlands to Batangas farms, local harvests make the Philippines one of the few places cultivating all four.",
+        icon: "arabica"
+      },
+      {
+        num: "24",
+        headline: "\"Cupping\" is how baristas taste-test beans.",
+        subtext: "Slurping spreads coffee across your whole palate.",
+        detail: "It may sound funny, but mixing air with the sip unlocks delicate aromatics and lets tasters score sweetness, body, and finish side-by-side.",
+        icon: "grinder"
+      },
+      {
+        num: "OUTRO",
+        isOutro: true,
+        headline: "Save this for your next coffee date.",
+        subtext: "Open Daily: 8 AM – 10 PM · Maginhawa St., Quezon City"
+      }
+    ];
+
+    // 4. APPLICATION STATE
+    let activeCategory = "Signature Coffee";
+    let menuSearchQuery = "";
+    let menuCarouselBound = false;
+    let cart = [];
+    let currentFactIndex = 0;
+    let isFactFlipping = false;
+    let isDateSaved = false;
+    let orderTicketCounter = 24;
+    let isIgFollowing = true;
+    let activeIgPostId = null;
+    let savedProfileScrollTop = 0;
+    let isIgDmOpen = false;
+    let dmTypingTimer = null;
+    let claimedVoucherCode = null;
+    const dmMessages = [
+      {
+        sender: "cafe",
+        text: "Hi there! Welcome to Brew & Bloom Cafe ☕🌿 Browse our feed on the left and ask us anything about our Maginhawa St. menu, Friday Buy 1 Take 1 promo, or Acoustic Night seats!"
+      }
+    ];
+
+    // ESCAPE KEY SHORTCUT TO EXIT IN-PHONE POST, EXTERNAL CHAT, OR ITEM PREVIEW MODAL
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        const searchPopover = document.getElementById("menu-search-popover");
+        if (searchPopover && searchPopover.style.display !== "none") {
+          closeMenuSearchPopover();
+          return;
+        }
+        const dietaryPanel = document.getElementById("dietary-panel");
+        const dietaryBtn = document.getElementById("dietary-toggle-btn");
+        if (dietaryPanel && !dietaryPanel.classList.contains("hidden")) {
+          dietaryPanel.classList.add("hidden");
+          if (dietaryBtn) dietaryBtn.setAttribute("aria-expanded", "false");
+          return;
+        }
+        const reelModal = document.getElementById("reel-player-modal");
+        if (reelModal && !reelModal.classList.contains("hidden")) {
+          closeReelModal();
+          return;
+        }
+        const previewModal = document.getElementById("menu-preview-modal");
+        if (previewModal && !previewModal.classList.contains("hidden")) {
+          closeMenuPreviewModal();
+          return;
+        }
+        const ticketModal = document.getElementById("order-ticket-modal");
+        if (ticketModal && !ticketModal.classList.contains("hidden")) {
+          closeOrderTicketModal();
+          return;
+        }
+        if (activeIgPostId !== null) {
+          closeInPhonePost();
+        } else if (isIgDmOpen) {
+          closeExternalConciergeChat();
+        }
+      }
+    });
+
+    // WATCH OUR STORY: 3-REEL STRIP & LIGHTBOX PLAYER
+    function renderReelsStrip() {
+      const container = document.getElementById("reels-strip-grid");
+      if (!container) return;
+
+      container.innerHTML = CAFE_REELS.map((reel, idx) => `
+        <article class="reel-card bg-parchment border border-espresso/12 shadow-xs hover:shadow-md transition flex flex-col group" style="border-radius: 18px; overflow: hidden;">
+          <button type="button" onclick="handleReelCardClick(event, ${reel.id})" aria-label="Play ${reel.title}" class="relative w-full overflow-hidden bg-darkVenue cursor-pointer block p-0 border-0" style="height: 368px; border-radius: 18px; overflow: hidden;">
+            ${reel.videoUrl && reel.videoUrl.trim() !== ""
+              ? `<video src="${reel.videoUrl}#t=0.5" preload="metadata" muted playsinline style="width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; pointer-events: none;" class="group-hover:scale-105 transition-transform duration-300"></video>`
+              : `<img src="${reel.posterUrl}" alt="${reel.title}" style="width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block;" class="group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/360x368/2C221E/F6F2EA?text=Cafe+Reel';">`
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent" style="z-index: 1;"></div>
+
+            <!-- Top Duration & Views Badges (hidden under kraft cover at z-index: 2) -->
+            <div class="absolute left-3.5 right-3.5 flex items-center justify-between text-[10px] font-bold text-parchment" style="top: 14px; z-index: 2;">
+              <span class="px-2 py-0.5 rounded-full bg-espresso/65 backdrop-blur-xs border border-parchment/20 uppercase tracking-wider">Reel · ${reel.duration}</span>
+              <span class="px-2 py-0.5 rounded-full bg-espresso/65 backdrop-blur-xs">${reel.views}</span>
+            </div>
+
+            <!-- Center Play Button (hidden under kraft cover at z-index: 2) -->
+            <span class="w-11 h-11 rounded-full bg-parchment/90 text-espresso flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform pl-0.5" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+
+            <!-- Interactive Tactile Brown Kraft-Paper Split Cover (z-index: 4) -->
+            <div class="reel-kraft-cover" aria-hidden="true">
+              <div class="reel-kraft-door left-door"></div>
+              <div class="reel-kraft-door right-door"></div>
+              <span class="reel-kraft-stamp">UNWRAP REEL · ${String(idx + 1).padStart(2, "0")}</span>
+            </div>
+
+            <!-- Bottom Title & Caption (100% visible above cover at z-index: 5 with solid dark Espresso bar) -->
+            <div class="absolute left-0 right-0 bottom-0 text-left text-parchment flex flex-col justify-center px-3.5" style="height: 74px; z-index: 5; background-color: #181210; background-image: linear-gradient(to top, rgba(24, 18, 16, 0.98) 78%, rgba(24, 18, 16, 0.85) 100%);">
+              <h3 class="font-serif text-lg font-bold leading-tight">${reel.title}</h3>
+              <p class="text-[11px] text-parchment/85 mt-0.5 line-clamp-2">${reel.caption}</p>
+            </div>
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function handleReelCardClick(event, reelId) {
+      const card = event.currentTarget.closest(".reel-card");
+      const isTouchLike = window.matchMedia("(hover: none)").matches;
+      if (isTouchLike && card && !card.classList.contains("is-open")) {
+        card.classList.add("is-open");
+        return;
+      }
+      openReelModal(reelId);
+    }
+
+    function openReelModal(reelId) {
+      const reel = CAFE_REELS.find(r => r.id === reelId);
+      if (!reel) return;
+
+      const modal = document.getElementById("reel-player-modal");
+      const mediaBox = document.getElementById("reel-modal-media");
+
+      if (reel.videoUrl && reel.videoUrl.trim() !== "") {
+        mediaBox.innerHTML = `
+          <video src="${reel.videoUrl}" poster="${reel.posterUrl}" controls autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+        `;
+      } else {
+        mediaBox.innerHTML = `
+          <img src="${reel.posterUrl}" alt="${reel.title}" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.55;">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-parchment bg-espresso/45">
+            <span class="w-12 h-12 rounded-full bg-warmGold/20 border border-warmGold/50 text-warmGold flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <p class="font-serif text-lg font-bold">Video Ready to Link</p>
+            <p class="text-xs text-parchment/80 mt-1 max-w-[220px]">Paste your direct <code>.mp4</code> URL into <strong>CAFE_REELS</strong> in <code>index.html</code> to play this reel right here.</p>
+          </div>
+        `;
+      }
+
+      document.getElementById("reel-modal-title").textContent = reel.title;
+      document.getElementById("reel-modal-caption").textContent = reel.caption;
+
+      const orderBtn = document.getElementById("reel-modal-order-btn");
+      orderBtn.textContent = `+ Order · ₱${reel.featuredItem.price}`;
+      orderBtn.onclick = function() {
+        addToOrder(reel.featuredItem.name, reel.featuredItem.price, reel.featuredItem.category);
+        closeReelModal();
+      };
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeReelModal() {
+      const modal = document.getElementById("reel-player-modal");
+      const mediaBox = document.getElementById("reel-modal-media");
+      if (mediaBox) mediaBox.innerHTML = ""; // Stop video playback immediately
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleReelModalBackdrop(event) {
+      if (event.target.id === "reel-player-modal") {
+        closeReelModal();
+      }
+    }
+
+    // TAP-TO-ENLARGE MENU ITEM PREVIEW MODAL
+    function openMenuPreviewModal(itemName) {
+      const item = menuItems.find(m => m.name === itemName);
+      if (!item) return;
+
+      const modal = document.getElementById("menu-preview-modal");
+      const img = document.getElementById("preview-modal-img");
+      const fallbackSrc = `https://placehold.co/320x320/EBE4D5/2C221E?text=${encodeURIComponent(item.name.split(" ").slice(0, 2).join("+"))}`;
+
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = fallbackSrc;
+      };
+      img.src = getMenuItemImage(item.name);
+      img.alt = item.name;
+
+      document.getElementById("preview-modal-category").textContent = item.category;
+      document.getElementById("preview-modal-title").textContent = item.name;
+      document.getElementById("preview-modal-price").textContent = `₱${item.price}`;
+      const kcalEl = document.getElementById("preview-modal-kcal");
+      if (kcalEl) {
+        kcalEl.textContent = `~${item.kcal ?? 0} kcal · Est. per serving`;
+      }
+      document.getElementById("preview-modal-notes").textContent = item.notes;
+      document.getElementById("preview-modal-tagline").textContent = item.tagline || "";
+
+      const addBtn = document.getElementById("preview-modal-add-btn");
+      addBtn.textContent = `+ Add to Order · ₱${item.price}`;
+      addBtn.onclick = function() {
+        addToOrder(item.name, item.price, item.category);
+        closeMenuPreviewModal();
+      };
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeMenuPreviewModal() {
+      const modal = document.getElementById("menu-preview-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handlePreviewModalBackdrop(event) {
+      if (event.target.id === "menu-preview-modal") {
+        closeMenuPreviewModal();
+      }
+    }
+
+    // CLICKING OUTSIDE THE IPHONE FRAME EXITS IN-PHONE POST VIEW (LEAVING SIDE CHAT OPEN)
+    function handlePhoneBackdropClick(event) {
+      if (activeIgPostId === null) return;
+      const bezel = document.getElementById("ig-iphone-bezel");
+      const chatCard = document.getElementById("ig-external-chat-card");
+      if (bezel && !bezel.contains(event.target) && (!chatCard || !chatCard.contains(event.target))) {
+        closeInPhonePost();
+      }
+    }
+
+    // TAB NAVIGATION
+    const TAB_ORDER = ["menu", "social", "events", "facts"];
+    const TAB_LABELS = {
+      menu: "Overview & Menu",
+      social: "Social Grid",
+      events: "Events & Promos",
+      facts: "Coffee Facts"
+    };
+    let activeTabId = "menu";
+    let isAutoAdvancingTab = false;
+    let lastTabAdvanceTime = 0;
+    let bottomHoldTimer = null;
+
+    function smoothScrollToTop(duration = 900) {
+      const startY = window.scrollY || window.pageYOffset;
+      if (startY <= 0) return;
+      const startTime = performance.now();
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY * (1 - easeInOutCubic(progress)));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      resetBottomScrollIndicator();
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.add("hidden"));
+      const targetPanel = document.getElementById(`tab-${tabId}`);
+      if (targetPanel) {
+        targetPanel.classList.remove("hidden");
+        // Retrigger gentle 0.55s fade-slide animation
+        targetPanel.style.animation = "none";
+        void targetPanel.offsetWidth;
+        targetPanel.style.animation = "";
+      }
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.remove("text-espresso/85", "hover:bg-beigeCard");
+          btn.classList.add("bg-espresso", "text-parchment", "shadow-sm");
+        } else {
+          btn.classList.remove("bg-espresso", "text-parchment", "shadow-sm");
+          btn.classList.add("text-espresso/85", "hover:bg-beigeCard");
+        }
+      });
+    }
+
+    function goToNextTab(tabId) {
+      lastTabAdvanceTime = Date.now();
+      switchTab(tabId);
+      smoothScrollToTop(900);
+    }
+
+    // SMART BOTTOM-OF-PAGE OVERSCROLL PROGRESSION (Tabs 1 -> 2 -> 3 -> 4)
+    function isAtPageBottom() {
+      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+    }
+
+    function getNextTabId() {
+      const idx = TAB_ORDER.indexOf(activeTabId);
+      if (idx === -1 || idx >= TAB_ORDER.length - 1) return null; // Stop cleanly at Tab 4
+      return TAB_ORDER[idx + 1];
+    }
+
+    function ensureBottomScrollIndicator() {
+      let bar = document.getElementById("bottom-overscroll-bar");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "bottom-overscroll-bar";
+        bar.style.cssText = "position: fixed; bottom: 0; left: 0; height: 4px; width: 0%; background-color: #6D7448; z-index: 60; pointer-events: none; transition: width 1.5s linear, opacity 0.25s ease; opacity: 0;";
+        document.body.appendChild(bar);
+      }
+
+      let pill = document.getElementById("bottom-overscroll-pill");
+      if (!pill) {
+        pill = document.createElement("div");
+        pill.id = "bottom-overscroll-pill";
+        pill.style.cssText = "position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(44, 34, 30, 0.92); color: #FAF6EE; border: 1px solid rgba(109, 116, 72, 0.55); border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; z-index: 60; pointer-events: none; box-shadow: 0 6px 16px rgba(44, 34, 30, 0.18); transition: opacity 0.25s ease, transform 0.25s ease; opacity: 0;";
+        document.body.appendChild(pill);
+      }
+
+      return { bar, pill };
+    }
+
+    function resetBottomScrollIndicator() {
+      clearTimeout(bottomHoldTimer);
+      bottomHoldTimer = null;
+      const bar = document.getElementById("bottom-overscroll-bar");
+      if (bar) {
+        bar.style.transition = "opacity 0.2s ease";
+        bar.style.opacity = "0";
+        bar.style.width = "0%";
+      }
+      const pill = document.getElementById("bottom-overscroll-pill");
+      if (pill) {
+        pill.style.opacity = "0";
+        pill.style.transform = "translateX(-50%) translateY(6px)";
+      }
+    }
+
+    function triggerOverscrollAdvance() {
+      const nextTab = getNextTabId();
+      if (!nextTab || isAutoAdvancingTab) return;
+      if (Date.now() - lastTabAdvanceTime < 1200) return; // 1200ms cooldown guard
+
+      isAutoAdvancingTab = true;
+      lastTabAdvanceTime = Date.now();
+      resetBottomScrollIndicator();
+      goToNextTab(nextTab);
+
+      setTimeout(() => {
+        isAutoAdvancingTab = false;
+      }, 1200);
+    }
+
+    function setupBottomOverscrollProgression() {
+      window.addEventListener("wheel", (e) => {
+        if (e.deltaY < -5) {
+          resetBottomScrollIndicator();
+        }
+      }, { passive: true });
+
+      window.addEventListener("scroll", () => {
+        const nextTab = getNextTabId();
+        if (!isAtPageBottom() || !nextTab) {
+          resetBottomScrollIndicator();
+          return;
+        }
+        if (Date.now() - lastTabAdvanceTime < 1200 || bottomHoldTimer || isAutoAdvancingTab) return;
+
+        // 1.5-second (1500ms) confirmation countdown with olive-green progress bar & status pill
+        const { bar, pill } = ensureBottomScrollIndicator();
+        pill.textContent = `Continuing to ${TAB_LABELS[nextTab] || "next section"}...`;
+        pill.style.opacity = "1";
+        pill.style.transform = "translateX(-50%) translateY(0)";
+
+        bar.style.transition = "none";
+        bar.style.width = "0%";
+        bar.style.opacity = "1";
+        requestAnimationFrame(() => {
+          bar.style.transition = "width 1.5s linear, opacity 0.25s ease";
+          bar.style.width = "100%";
+        });
+
+        bottomHoldTimer = setTimeout(() => {
+          if (isAtPageBottom()) triggerOverscrollAdvance();
+        }, 1500);
+      }, { passive: true });
+    }
+
+    // TOAST HELPER & XSS ESCAPE
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.classList.remove("translate-y-24", "opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("translate-y-24", "opacity-0");
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // MENU CATEGORY CODES & SEARCH HELPERS
+    const CATEGORY_CODES = {
+      "Signature Coffee": "SC",
+      "Specialty Drinks": "SD",
+      "Sandwich & Bites": "SB",
+      "Pastries & Sweets": "PS",
+      "Tea & Non-Coffee": "TN"
+    };
+
+    const CATEGORY_ORDER = [
+      "Signature Coffee",
+      "Specialty Drinks",
+      "Sandwich & Bites",
+      "Pastries & Sweets",
+      "Tea & Non-Coffee"
+    ];
+
+    const CATEGORY_TAGLINES = {
+      "Signature Coffee": "Classic espresso pours & everyday favorites.",
+      "Specialty Drinks": "Sweet, creamy twists made for slow sipping.",
+      "Sandwich & Bites": "Savory toasted fuel for study & catch-ups.",
+      "Pastries & Sweets": "Flaky, golden bakes fresh from the oven.",
+      "Tea & Non-Coffee": "Calm, comforting cups without the buzz."
+    };
+
+    const CATEGORY_POLAROID_SVGS = {
+      "Signature Coffee": `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22h20v8a10 10 0 0 1-20 0v-8Z" fill="#FFFFFF"/>
+        <path d="M32 24h3a3.5 3.5 0 0 1 0 7h-3"/>
+        <path d="M8 38h28" stroke="#6D7448" stroke-width="2"/>
+        <path d="M22 28c0-2.5-3.5-4-3.5-2 0 1.6 3.5 4 3.5 4s3.5-2.4 3.5-4c0-2-3.5-.5-3.5 2Z" stroke="#6D7448" fill="#6D7448" fill-opacity="0.18"/>
+        <path d="M18 16c0-2 2-3 2-5" stroke="#6D7448"/>
+        <path d="M26 16c0-2 2-3 2-5" stroke="#6D7448"/>
+      </svg>`,
+      "Specialty Drinks": `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 14h16l-2.5 24a2.5 2.5 0 0 1-2.5 2H21a2.5 2.5 0 0 1-2.5-2L16 14Z" fill="#FFFFFF"/>
+        <path d="M17.2 26c3.5-1.5 6.8 1.5 10.2 0 1.8-.8 3-1 4.1-.4L29.5 38a2.5 2.5 0 0 1-2.5 2H21a2.5 2.5 0 0 1-2.5-2l-1.3-12Z" fill="#6D7448" fill-opacity="0.22" stroke="#6D7448"/>
+        <path d="M14 14h20"/>
+        <path d="M27 14l4-7h4" stroke="#6D7448"/>
+      </svg>`,
+      "Sandwich & Bites": `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 34h28" stroke="#6D7448" stroke-width="2"/>
+        <path d="M13 24l11-8 11 8" fill="#FFFFFF"/>
+        <path d="M13 24h22v7a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2v-7Z" fill="#FFFFFF"/>
+        <path d="M13 28.5c4 1 7-1 11 0s7 1 11 0" stroke="#6D7448"/>
+        <path d="M35 16c-4 0-6 2.5-6 6 3.5 0 6-2 6-6Z" fill="#6D7448" fill-opacity="0.25" stroke="#6D7448"/>
+      </svg>`,
+      "Pastries & Sweets": `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 29c1-7 6-12 12-12 4.5 0 8 2.5 9.5 6.5L25 27c-1-3-3-4.5-5.5-4.5-3 0-5.5 2.5-6.5 6.5H8Z" fill="#FFFFFF"/>
+        <path d="M14 21l2.5 4M20 18l1 5" stroke="#6D7448"/>
+        <path d="M23 35h17V24l-8.5-5L23 24v11Z" fill="#FFFFFF"/>
+        <path d="M23 28h17" stroke="#6D7448"/>
+        <circle cx="31.5" cy="21" r="1.5" fill="#6D7448" stroke="none"/>
+      </svg>`,
+      "Tea & Non-Coffee": `<svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 26a10 10 0 0 1 20 0v3a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6v-3Z" fill="#FFFFFF"/>
+        <path d="M30 24c3 0 5 1.8 5 4.2 0 2.4-2 4.3-5 4.3"/>
+        <path d="M10 24l-4-2v4l4 1"/>
+        <path d="M16 16h8" stroke="#6D7448"/>
+        <circle cx="20" cy="13.5" r="1.8" stroke="#6D7448"/>
+        <path d="M35 35h7v-6h-7v6Z" fill="#FFFFFF"/>
+        <path d="M42 30.5h1.8a1.5 1.5 0 0 1 0 3H42"/>
+        <path d="M20 26c-2-2.5 1-5 3-4.5-.5 2.5-1.5 4-3 4.5Z" fill="#6D7448" fill-opacity="0.25" stroke="#6D7448"/>
+      </svg>`
+    };
+
+    function renderPolaroidHeader(category, idx, itemCount, includeArrows = false) {
+      const tiltClass = idx % 2 === 0 ? "tilt-odd" : "tilt-even";
+      const svg = CATEGORY_POLAROID_SVGS[category] || CATEGORY_POLAROID_SVGS["Signature Coffee"];
+      const tagline = CATEGORY_TAGLINES[category] || "";
+      return `
+        <div class="border-b border-espresso/12 pb-3" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px;">
+          <div style="display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1;">
+            <div class="category-polaroid ${tiltClass}" style="width: 72px; padding: 6px 6px 16px 6px; border-radius: 4px;">
+              <div class="category-polaroid-photo" style="border-radius: 2px;">
+                ${svg}
+              </div>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-serif text-2xl font-bold text-espresso flex items-center gap-2 flex-wrap">
+                <span class="truncate">${category}</span>
+              </h3>
+              ${tagline ? `<p class="font-editorial italic text-sm sm:text-base text-olive leading-snug mt-0.5">${escapeHtml(tagline)}</p>` : ""}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            ${includeArrows ? `
+              <button type="button" onclick="prevMenuCategory()" aria-label="Previous category" class="w-7 h-7 rounded-full bg-beigeCard hover:bg-olive hover:text-parchment border border-espresso/15 text-espresso text-sm font-bold flex items-center justify-center transition cursor-pointer">‹</button>
+              <button type="button" onclick="nextMenuCategory()" aria-label="Next category" class="w-7 h-7 rounded-full bg-beigeCard hover:bg-olive hover:text-parchment border border-espresso/15 text-espresso text-sm font-bold flex items-center justify-center transition cursor-pointer">›</button>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function matchesMenuSearch(item, query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return true;
+      const code = (CATEGORY_CODES[item.category] || "").toLowerCase();
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        (item.tagline && item.tagline.toLowerCase().includes(q)) ||
+        (item.notes && item.notes.toLowerCase().includes(q)) ||
+        code === q ||
+        code.includes(q)
+      );
+    }
+
+    function getMatchingCategories(query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return [];
+      return CATEGORY_ORDER.filter(cat => {
+        const code = (CATEGORY_CODES[cat] || "").toLowerCase();
+        return cat.toLowerCase().includes(q) || code === q || code.includes(q);
+      });
+    }
+
+    function filterMenu(category) {
+      if (!CATEGORY_ORDER.includes(category)) {
+        category = CATEGORY_ORDER[0];
+      }
+      activeCategory = category;
+      syncMenuCategoryPills(category);
+
+      const track = document.getElementById("menu-carousel-track");
+      const q = (menuSearchQuery || "").trim();
+      if (track && !q) {
+        const idx = CATEGORY_ORDER.indexOf(category);
+        track.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        return;
+      }
+      renderMenu();
+    }
+
+    function syncMenuCategoryPills(category) {
+      document.querySelectorAll(".menu-pill").forEach(btn => {
+        const isActive = btn.dataset.cat === category;
+        btn.classList.toggle("bg-olive", isActive);
+        btn.classList.toggle("text-parchment", isActive);
+        btn.classList.toggle("shadow-sm", isActive);
+        btn.classList.toggle("font-semibold", isActive);
+        btn.classList.toggle("bg-beigeCard", !isActive);
+        btn.classList.toggle("text-espresso", !isActive);
+        btn.classList.toggle("hover:bg-olive/15", !isActive);
+        btn.classList.toggle("font-medium", !isActive);
+      });
+    }
+
+    function prevMenuCategory() {
+      const idx = CATEGORY_ORDER.indexOf(activeCategory);
+      const nextIdx = (idx - 1 + CATEGORY_ORDER.length) % CATEGORY_ORDER.length;
+      filterMenu(CATEGORY_ORDER[nextIdx]);
+    }
+
+    function nextMenuCategory() {
+      const idx = CATEGORY_ORDER.indexOf(activeCategory);
+      const nextIdx = (idx + 1) % CATEGORY_ORDER.length;
+      filterMenu(CATEGORY_ORDER[nextIdx]);
+    }
+
+    function setupMenuCarouselSwipe() {
+      const viewport = document.getElementById("menu-carousel-viewport");
+      const track = document.getElementById("menu-carousel-track");
+      if (!viewport || !track) return;
+
+      let startX = 0;
+      let currentX = 0;
+      let isDragging = false;
+      let basePercent = 0;
+
+      function onStart(clientX) {
+        isDragging = true;
+        startX = clientX;
+        currentX = clientX;
+        const idx = Math.max(0, CATEGORY_ORDER.indexOf(activeCategory));
+        basePercent = -idx * 100;
+        track.style.transition = "none";
+      }
+
+      function onMove(clientX) {
+        if (!isDragging) return;
+        currentX = clientX;
+        const deltaPx = currentX - startX;
+        const deltaPercent = (deltaPx / (viewport.offsetWidth || 1)) * 100;
+        track.style.transform = `translateX(${basePercent + deltaPercent}%)`;
+      }
+
+      function onEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        const deltaPx = currentX - startX;
+        const idx = Math.max(0, CATEGORY_ORDER.indexOf(activeCategory));
+        track.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+
+        if (deltaPx < -55 && idx < CATEGORY_ORDER.length - 1) {
+          filterMenu(CATEGORY_ORDER[idx + 1]);
+        } else if (deltaPx > 55 && idx > 0) {
+          filterMenu(CATEGORY_ORDER[idx - 1]);
+        } else {
+          track.style.transform = `translateX(-${idx * 100}%)`;
+        }
+      }
+
+      // Touch swipe events
+      viewport.addEventListener("touchstart", (e) => {
+        if (e.target.closest("button")) return;
+        onStart(e.touches[0].clientX);
+      }, { passive: true });
+      viewport.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        onMove(e.touches[0].clientX);
+      }, { passive: true });
+      viewport.addEventListener("touchend", onEnd, { passive: true });
+
+      // Mouse drag events
+      viewport.addEventListener("mousedown", (e) => {
+        if (e.target.closest("button")) return;
+        onStart(e.clientX);
+        viewport.classList.add("cursor-grabbing");
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        onMove(e.clientX);
+      });
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        viewport.classList.remove("cursor-grabbing");
+        onEnd();
+      });
+    }
+    // RENDER MENU GRID (Horizontal 5-Category Carousel OR Search Results)
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      if (!grid) return;
+
+      const q = (menuSearchQuery || "").trim();
+
+      // When searching, show matching items across ALL 5 categories
+      if (q) {
+        const filteredItems = menuItems.filter(item => matchesMenuSearch(item, q));
+
+        if (filteredItems.length === 0) {
+          grid.innerHTML = `
+            <div class="rounded-2xl bg-beigeCard/60 border border-espresso/12 p-8 text-center space-y-2">
+              <p class="font-serif text-xl font-bold text-espresso">No menu items match "${escapeHtml(q)}"</p>
+              <button type="button" onclick="clearMenuSearch()" class="px-4 py-2 rounded-full bg-olive text-parchment text-xs font-semibold cursor-pointer">Show Full Menu</button>
+            </div>
+          `;
+          return;
+        }
+
+        const categoriesToRender = CATEGORY_ORDER.filter(cat => filteredItems.some(item => item.category === cat));
+        grid.innerHTML = categoriesToRender.map((category, idx) => {
+          const items = filteredItems.filter(item => item.category === category);
+          return `
+            <div class="space-y-3.5">
+              ${renderPolaroidHeader(category, idx, items.length, false)}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${items.map(item => `
+                  <article class="menu-item-card rounded-2xl bg-parchment border border-espresso/12 p-3 shadow-xs hover:shadow-md hover:border-olive/40 transition" style="display: flex; align-items: center; justify-content: space-between; gap: 14px;">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                      <button type="button" onclick="openMenuPreviewModal('${item.name.replace(/'/g, "\\'")}')" class="menu-squircle" aria-label="Preview ${escapeHtml(item.name)}">
+                        <img src="${getMenuItemImage(item.name)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null; this.src='https://placehold.co/160x160/EBE4D5/2C221E?text=Cafe';">
+                      </button>
+                      <button type="button" onclick="openMenuPreviewModal('${item.name.replace(/'/g, "\\'")}')" class="text-left min-w-0 flex-1 cursor-pointer">
+                        <p class="font-serif font-bold text-sm sm:text-base text-espresso truncate leading-tight">${escapeHtml(item.name)}</p>
+                        <p class="text-[11px] text-espresso/65 truncate mt-0.5">${escapeHtml(item.tagline || item.notes)}</p>
+                        <p class="text-[11px] text-espresso/50 mt-0.5">~${item.kcal ?? 0} kcal</p>
+                      </button>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; flex-shrink: 0;">
+                      <span class="menu-brush-price${window.__whiteBrushReady ? " brush-ready" : ""}"><span class="price-text">₱${item.price}</span></span>
+                      <button type="button" onclick="addToOrder('${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.category}')" class="px-2.5 py-1 rounded-full bg-espresso hover:bg-olive text-parchment text-[10.5px] font-bold transition active:scale-95 cursor-pointer whitespace-nowrap">
+                        + Add
+                      </button>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      // Default: 5-Category Horizontal Swipe & Drag Carousel
+      if (!CATEGORY_ORDER.includes(activeCategory)) activeCategory = CATEGORY_ORDER[0];
+      const activeIdx = CATEGORY_ORDER.indexOf(activeCategory);
+      syncMenuCategoryPills(activeCategory);
+
+      grid.innerHTML = `
+        <div id="menu-carousel-viewport" class="overflow-hidden w-full select-none cursor-grab">
+          <div id="menu-carousel-track" style="display: flex; align-items: flex-start; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); width: 100%; transform: translateX(-${activeIdx * 100}%);">
+            ${CATEGORY_ORDER.map((category, idx) => {
+              const items = menuItems.filter(item => item.category === category);
+              return `
+                <div style="min-width: 100%; width: 100%; flex-shrink: 0;" class="space-y-3.5 px-0.5">
+                  ${renderPolaroidHeader(category, idx, items.length, true)}
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${items.map(item => `
+                      <article class="menu-item-card rounded-2xl bg-parchment border border-espresso/12 p-3 shadow-xs hover:shadow-md hover:border-olive/40 transition" style="display: flex; align-items: center; justify-content: space-between; gap: 14px;">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                          <button type="button" onclick="openMenuPreviewModal('${item.name.replace(/'/g, "\\'")}')" class="menu-squircle" aria-label="Preview ${escapeHtml(item.name)}">
+                            <img src="${getMenuItemImage(item.name)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null; this.src='https://placehold.co/160x160/EBE4D5/2C221E?text=Cafe';">
+                          </button>
+                          <button type="button" onclick="openMenuPreviewModal('${item.name.replace(/'/g, "\\'")}')" class="text-left min-w-0 flex-1 cursor-pointer">
+                            <p class="font-serif font-bold text-sm sm:text-base text-espresso truncate leading-tight">${escapeHtml(item.name)}</p>
+                            <p class="text-[11px] text-espresso/65 truncate mt-0.5">${escapeHtml(item.tagline || item.notes)}</p>
+                            <p class="text-[11px] text-espresso/50 mt-0.5">~${item.kcal ?? 0} kcal</p>
+                          </button>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; flex-shrink: 0;">
+                          <span class="menu-brush-price${window.__whiteBrushReady ? " brush-ready" : ""}"><span class="price-text">₱${item.price}</span></span>
+                          <button type="button" onclick="addToOrder('${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.category}')" class="px-2.5 py-1 rounded-full bg-espresso hover:bg-olive text-parchment text-[10.5px] font-bold transition active:scale-95 cursor-pointer whitespace-nowrap">
+                            + Add
+                          </button>
+                        </div>
+                      </article>
+                    `).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      setupMenuCarouselSwipe();
+    }
+
+    function openMenuSearchPopover() {
+      const popover = document.getElementById("menu-search-popover");
+      const trigger = document.getElementById("menu-search-trigger");
+      const input = document.getElementById("menu-search-input");
+      if (!popover) return;
+      popover.style.display = "block";
+      if (trigger) trigger.setAttribute("aria-expanded", "true");
+      renderMenuSearchResults(input ? input.value : menuSearchQuery);
+      if (input) {
+        setTimeout(() => input.focus(), 20);
+      }
+    }
+
+    function closeMenuSearchPopover() {
+      const popover = document.getElementById("menu-search-popover");
+      const trigger = document.getElementById("menu-search-trigger");
+      if (popover) popover.style.display = "none";
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
+
+    function handleMenuSearchInput(value) {
+      menuSearchQuery = value;
+      const label = document.getElementById("menu-search-trigger-label");
+      if (label) {
+        label.textContent = value.trim() ? value.trim() : "Search items or categories...";
+        label.classList.toggle("text-espresso", Boolean(value.trim()));
+        label.classList.toggle("font-semibold", Boolean(value.trim()));
+        label.classList.toggle("text-espresso/70", !value.trim());
+      }
+      renderMenuSearchResults(value);
+      renderMenu();
+    }
+
+    function clearMenuSearch() {
+      menuSearchQuery = "";
+      const input = document.getElementById("menu-search-input");
+      if (input) input.value = "";
+      const label = document.getElementById("menu-search-trigger-label");
+      if (label) {
+        label.textContent = "Search items or categories...";
+        label.classList.remove("text-espresso", "font-semibold");
+        label.classList.add("text-espresso/70");
+      }
+      renderMenuSearchResults("");
+      renderMenu();
+    }
+
+    function jumpToMenuCategory(category) {
+      filterMenu(category);
+      closeMenuSearchPopover();
+    }
+
+    function renderMenuSearchResults(query) {
+      const container = document.getElementById("menu-search-results");
+      if (!container) return;
+
+      const q = (query || "").trim();
+      const matchedCats = getMatchingCategories(q);
+      const matchedItems = menuItems.filter(item => matchesMenuSearch(item, q));
+
+      if (!q) {
+        container.innerHTML = `
+          <p class="text-[11px] font-bold uppercase tracking-wider text-olive px-1 pt-0.5">Quick Jump by Category</p>
+          <div class="flex flex-wrap gap-1.5 px-1 pb-1">
+            ${CATEGORY_ORDER.map(cat => `
+              <button type="button" onclick="jumpToMenuCategory('${cat}')" class="px-2.5 py-1 rounded-full bg-beigeCard hover:bg-olive hover:text-parchment text-[11px] font-semibold text-espresso transition cursor-pointer">
+                ${cat}
+              </button>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (matchedCats.length === 0 && matchedItems.length === 0) {
+        container.innerHTML = `<p class="text-xs text-espresso/65 text-center py-4">No drinks, pastries, or categories found for "${escapeHtml(q)}".</p>`;
+        return;
+      }
+
+      const catHtml = matchedCats.length > 0 ? `
+        <div class="flex flex-wrap gap-1.5 pb-1.5 border-b border-espresso/10">
+          ${matchedCats.map(cat => `
+            <button type="button" onclick="jumpToMenuCategory('${cat}')" class="px-2.5 py-1 rounded-full bg-olive/15 hover:bg-olive hover:text-parchment text-[10.5px] font-bold text-olive transition cursor-pointer">
+              View ${cat} →
+            </button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const itemsHtml = matchedItems.slice(0, 8).map(item => `
+        <div class="flex items-center justify-between gap-2.5 p-1.5 rounded-xl hover:bg-beigeCard/70 transition">
+          <button type="button" onclick="openMenuPreviewModal('${item.name.replace(/'/g, "\\'")}'); closeMenuSearchPopover();" class="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer">
+            <img src="${getMenuItemImage(item.name)}" alt="${escapeHtml(item.name)}" class="w-9 h-9 rounded-lg object-cover border border-espresso/10 flex-shrink-0" onerror="this.onerror=null; this.src='https://placehold.co/96x96/EBE4D5/2C221E?text=Cafe';">
+            <div class="min-w-0">
+              <p class="font-serif font-bold text-xs text-espresso truncate">${escapeHtml(item.name)}</p>
+              <p class="text-[10px] text-espresso/65 truncate">${escapeHtml(item.category)} · ₱${item.price}</p>
+            </div>
+          </button>
+          <button type="button" onclick="addToOrder('${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.category}')" class="px-2.5 py-1 rounded-full bg-espresso hover:bg-olive text-parchment text-[10.5px] font-bold flex-shrink-0 transition cursor-pointer">
+            + Add
+          </button>
+        </div>
+      `).join("");
+
+      container.innerHTML = catHtml + `<div class="space-y-1">${itemsHtml}</div>`;
+    }
+
+    // TOGGLE DIETARY & FLAVOR ADD-ONS PANEL
+    function toggleDietaryInfo() {
+      const panel = document.getElementById("dietary-panel");
+      const btn = document.getElementById("dietary-toggle-btn");
+      if (!panel) return;
+      const isHidden = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !isHidden);
+      if (btn) btn.setAttribute("aria-expanded", String(isHidden));
+    }
+
+    // CLICK-OUTSIDE DISMISSAL FOR SEARCH POP-OUT & DIETARY PANEL
+    document.addEventListener("click", (event) => {
+      const searchWrapper = document.getElementById("menu-search-wrapper");
+      const searchPopover = document.getElementById("menu-search-popover");
+      if (searchPopover && searchPopover.style.display !== "none" && searchWrapper && !searchWrapper.contains(event.target)) {
+        closeMenuSearchPopover();
+      }
+
+      const dietaryPanel = document.getElementById("dietary-panel");
+      const dietaryBtn = document.getElementById("dietary-toggle-btn");
+      if (dietaryPanel && !dietaryPanel.classList.contains("hidden") && !dietaryPanel.contains(event.target) && (!dietaryBtn || !dietaryBtn.contains(event.target))) {
+        dietaryPanel.classList.add("hidden");
+        if (dietaryBtn) dietaryBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // INSTAGRAM 9-GRID, POST VIEWER & LIVE BARISTA CONCIERGE
+    function renderIgGrid() {
+      const container = document.getElementById("ig-grid-container");
+      if (!container) return;
+      container.innerHTML = igPosts.map(post => `
+        <button type="button" onclick="openInPhonePost(${post.id})" class="aspect-square overflow-hidden bg-beigeCard relative group cursor-pointer p-0 border-0" aria-label="${escapeHtml(post.title)}">
+          <img src="${post.imageUrl}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/300x300/EBE4D5/2C221E?text=Post';">
+        </button>
+      `).join("");
+    }
+
+    function toggleIgFollow() {
+      isIgFollowing = !isIgFollowing;
+      const btn = document.getElementById("ig-follow-btn");
+      if (!btn) return;
+      btn.textContent = isIgFollowing ? "Following" : "Follow";
+      btn.classList.toggle("bg-beigeCard", isIgFollowing);
+      btn.classList.toggle("text-espresso", isIgFollowing);
+      btn.classList.toggle("bg-olive", !isIgFollowing);
+      btn.classList.toggle("text-parchment", !isIgFollowing);
+    }
+
+    function openInPhonePost(postId) {
+      const post = igPosts.find(p => p.id === postId);
+      if (!post) return;
+      activeIgPostId = postId;
+
+      const profileView = document.getElementById("ig-phone-profile-view");
+      const postView = document.getElementById("ig-phone-post-view");
+      if (profileView) {
+        savedProfileScrollTop = profileView.scrollTop;
+        profileView.style.display = "none";
+      }
+      if (postView) {
+        postView.style.display = "flex";
+        postView.scrollTop = 0;
+      }
+      renderCurrentInPhonePost();
+    }
+
+    function closeInPhonePost() {
+      activeIgPostId = null;
+      const profileView = document.getElementById("ig-phone-profile-view");
+      const postView = document.getElementById("ig-phone-post-view");
+      if (postView) postView.style.display = "none";
+      if (profileView) {
+        profileView.style.display = "flex";
+        profileView.scrollTop = savedProfileScrollTop;
+      }
+    }
+
+    function renderCurrentInPhonePost() {
+      const post = igPosts.find(p => p.id === activeIgPostId);
+      if (!post) return;
+
+      document.getElementById("ig-post-counter").textContent = `${post.id} / ${igPosts.length}`;
+      document.getElementById("ig-post-image-box").innerHTML = `
+        <img src="${post.imageUrl}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x400/EBE4D5/2C221E?text=Brew+%26+Bloom';">
+      `;
+      const likeIcon = document.getElementById("ig-like-icon");
+      if (likeIcon) {
+        likeIcon.setAttribute("fill", post.liked ? "#C87A72" : "none");
+        likeIcon.setAttribute("stroke", post.liked ? "#C87A72" : "currentColor");
+      }
+      const saveIcon = document.getElementById("ig-save-icon");
+      if (saveIcon) {
+        saveIcon.setAttribute("fill", post.saved ? "#2C221E" : "none");
+      }
+      document.getElementById("ig-post-likes-text").textContent = `${post.likes} likes`;
+      document.getElementById("ig-post-caption-text").textContent = post.caption;
+      document.getElementById("ig-post-hashtags-text").textContent = post.hashtags;
+
+      const commentsList = document.getElementById("ig-post-comments-list");
+      commentsList.innerHTML = post.comments.map(c => `
+        <p class="text-[11px] text-espresso/85"><span class="font-bold mr-1">${escapeHtml(c.user)}</span>${escapeHtml(c.text)}</p>
+      `).join("");
+    }
+
+    function toggleCurrentPostLike() {
+      const post = igPosts.find(p => p.id === activeIgPostId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderCurrentInPhonePost();
+    }
+
+    function toggleCurrentPostSave() {
+      const post = igPosts.find(p => p.id === activeIgPostId);
+      if (!post) return;
+      post.saved = !post.saved;
+      renderCurrentInPhonePost();
+      showToast(post.saved ? "Post saved to your favorites!" : "Removed from saved posts.");
+    }
+
+    function focusPostCommentInput() {
+      document.getElementById("ig-comment-input")?.focus();
+    }
+
+    function shareCurrentPost() {
+      showToast("Link copied — share @brewandbloomcafe with a friend!");
+    }
+
+    function submitPostComment(event) {
+      event.preventDefault();
+      const post = igPosts.find(p => p.id === activeIgPostId);
+      const input = document.getElementById("ig-comment-input");
+      if (!post || !input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      post.comments.push({ user: "you", text });
+      input.value = "";
+      renderCurrentInPhonePost();
+    }
+
+    function openExternalConciergeChat() {
+      isIgDmOpen = true;
+      const card = document.getElementById("ig-external-chat-card");
+      if (card) card.style.display = "flex";
+      renderDmMessages();
+      document.getElementById("ig-dm-input")?.focus();
+    }
+
+    function closeExternalConciergeChat() {
+      isIgDmOpen = false;
+      const card = document.getElementById("ig-external-chat-card");
+      if (card) card.style.display = "none";
+    }
+
+    function renderDmMessages() {
+      const box = document.getElementById("ig-dm-messages");
+      if (!box) return;
+      box.innerHTML = dmMessages.map(m => `
+        <div class="flex ${m.sender === "user" ? "justify-end" : "justify-start"}">
+          <div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${m.sender === "user" ? "bg-olive text-parchment rounded-br-sm" : "bg-white border border-espresso/10 text-espresso rounded-bl-sm shadow-xs"}">
+            ${escapeHtml(m.text)}
+          </div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendDmQuickReply(text) {
+      const input = document.getElementById("ig-dm-input");
+      if (input) input.value = text;
+      submitDmMessage({ preventDefault: () => {} });
+    }
+
+    function submitDmMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById("ig-dm-input");
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      dmMessages.push({ sender: "user", text });
+      input.value = "";
+      renderDmMessages();
+
+      const lower = text.toLowerCase();
+      let reply = "We're open daily from 8 AM – 10 PM along Maginhawa St., QC! Feel free to ask about our menu, promos, or Acoustic Night.";
+      if (lower.includes("best") || lower.includes("recommend") || lower.includes("popular")) {
+        reply = "Our top crowd favorites are the Caramel Latte (₱169), Spanish Latte (₱160), and freshly baked Classic Croissant (₱90)!";
+      } else if (lower.includes("promo") || lower.includes("buy 1") || lower.includes("b1t1")) {
+        reply = "Every Friday from 10 AM – 6 PM, we run Buy 1 Take 1 on Iced Americano! Head to Tab 3 (Events & Promos) to claim your digital stamp.";
+      } else if (lower.includes("wifi") || lower.includes("wi-fi") || lower.includes("study")) {
+        reply = "Yes! We have free high-speed Wi-Fi and plenty of charging outlets for study and work sessions.";
+      } else if (lower.includes("acoustic") || lower.includes("music") || lower.includes("event")) {
+        reply = "Acoustic Night is happening May 27 at 7:00 PM! Reserve your candlelit table in Tab 3 (Events & Promos).";
+      }
+
+      clearTimeout(dmTypingTimer);
+      dmTypingTimer = setTimeout(() => {
+        dmMessages.push({ sender: "cafe", text: reply });
+        renderDmMessages();
+      }, 450);
+    }
+
+    // ORDER CART / COFFEE DATE RECEIPT CALCULATOR
+    function addToOrder(name, price, category) {
+      const itemMeta = menuItems.find(m => m.name === name);
+      const kcal = itemMeta ? (itemMeta.kcal ?? 0) : 0;
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, kcal, category, qty: 1, owner: "me" });
+      }
+      updateCartUI();
+      showToast(`Added ${name} to your coffee date tray!`);
+    }
+
+    function changeCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function toggleCartOwner(index) {
+      if (!cart[index]) return;
+      cart[index].owner = cart[index].owner === "me" ? "date" : "me";
+      updateCartUI();
+    }
+
+    function clearOrder() {
+      cart = [];
+      updateCartUI();
+      showToast("Coffee date tray cleared.");
+    }
+
+    function simulateTableOrder() {
+      if (cart.length === 0) {
+        showToast("Add a drink or pastry to generate your order ticket first!");
+        return;
+      }
+      isDateSaved = true;
+
+      const orderCode = `#BB-${String(orderTicketCounter).padStart(3, "0")}`;
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const meTotal = cart.filter(i => i.owner === "me").reduce((sum, i) => sum + i.price * i.qty, 0);
+      const dateTotal = cart.filter(i => i.owner === "date").reduce((sum, i) => sum + i.price * i.qty, 0);
+      const totalKcal = cart.reduce((sum, i) => sum + i.kcal * i.qty, 0);
+
+      document.getElementById("ticket-order-number").textContent = orderCode;
+      document.getElementById("ticket-split-summary").textContent = `Me ₱${meTotal} · Date ₱${dateTotal}`;
+      document.getElementById("ticket-total-price").textContent = `₱${subtotal}`;
+      document.getElementById("ticket-total-kcal").textContent = `${totalKcal} kcal`;
+
+      const listEl = document.getElementById("ticket-items-list");
+      listEl.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-bold text-espresso/75">${item.qty}×</span>
+            <span class="font-serif font-bold text-espresso truncate">${escapeHtml(item.name)}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase flex-shrink-0 ${item.owner === "me" ? "bg-olive/15 text-olive" : "bg-terracotta/15 text-terracotta"}">${item.owner === "me" ? "Me" : "Date"}</span>
+          </div>
+          <span class="font-semibold text-espresso flex-shrink-0">₱${item.price * item.qty}</span>
+        </div>
+      `).join("");
+
+      // Copy order summary to clipboard using document.execCommand('copy')
+      const summaryLines = [
+        `Brew & Bloom Cafe — Order ${orderCode}`,
+        ...cart.map(i => `${i.qty}x ${i.name} [${i.owner === "me" ? "Me" : "Date"}] - ₱${i.price * i.qty}`),
+        `Total: ₱${subtotal} (~${totalKcal} kcal)`
+      ];
+      let copied = false;
+      try {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = summaryLines.join("\n");
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(tempArea);
+      } catch (err) {
+        copied = false;
+      }
+
+      const copyNote = document.getElementById("ticket-copy-note");
+      if (copyNote) {
+        copyNote.textContent = copied ? "Summary copied to your clipboard ✓" : "Ready at the Maginhawa counter!";
+      }
+
+      // Close mobile drawer if open
+      const drawer = document.getElementById("order-drawer");
+      const backdrop = document.getElementById("order-drawer-backdrop");
+      if (drawer && !drawer.classList.contains("translate-y-full")) {
+        drawer.classList.add("translate-y-full");
+        if (backdrop) backdrop.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("order-ticket-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      showToast(`Order ${orderCode} confirmed! Show this ticket at the counter.`);
+    }
+
+    function closeOrderTicketModal() {
+      const modal = document.getElementById("order-ticket-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleOrderTicketBackdrop(event) {
+      if (event.target.id === "order-ticket-modal") {
+        closeOrderTicketModal();
+      }
+    }
+
+    function startNewOrder() {
+      orderTicketCounter += 1;
+      cart = [];
+      isDateSaved = false;
+      updateCartUI();
+      closeOrderTicketModal();
+      showToast(`Ready for next order (#BB-${String(orderTicketCounter).padStart(3, "0")})!`);
+    }
+
+    function toggleOrderDrawer() {
+      const drawer = document.getElementById("order-drawer");
+      const backdrop = document.getElementById("order-drawer-backdrop");
+      if (!drawer || !backdrop) return;
+      const isClosed = drawer.classList.contains("translate-y-full");
+      drawer.classList.toggle("translate-y-full", !isClosed);
+      backdrop.classList.toggle("hidden", !isClosed);
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const meTotal = cart.filter(i => i.owner === "me").reduce((sum, i) => sum + i.price * i.qty, 0);
+      const dateTotal = cart.filter(i => i.owner === "date").reduce((sum, i) => sum + i.price * i.qty, 0);
+      const totalKcal = cart.reduce((sum, i) => sum + i.kcal * i.qty, 0);
+      const meKcal = cart.filter(i => i.owner === "me").reduce((sum, i) => sum + i.kcal * i.qty, 0);
+      const dateKcal = cart.filter(i => i.owner === "date").reduce((sum, i) => sum + i.kcal * i.qty, 0);
+
+      ["desktop-cart-badge", "mobile-cart-badge"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = totalQty;
+      });
+      const countEl = document.getElementById("sidebar-item-count");
+      if (countEl) countEl.textContent = `${totalQty} item${totalQty === 1 ? "" : "s"}`;
+      const meEl = document.getElementById("sidebar-me-total");
+      if (meEl) meEl.textContent = `₱${meTotal}`;
+      const dateEl = document.getElementById("sidebar-date-total");
+      if (dateEl) dateEl.textContent = `₱${dateTotal}`;
+      const subEl = document.getElementById("sidebar-subtotal");
+      if (subEl) subEl.textContent = `₱${subtotal}`;
+      const mobSubEl = document.getElementById("mobile-subtotal");
+      if (mobSubEl) mobSubEl.textContent = `₱${subtotal}`;
+      const kcalEl = document.getElementById("sidebar-total-kcal");
+      if (kcalEl) kcalEl.textContent = `${totalKcal} kcal`;
+      const breakdownEl = document.getElementById("sidebar-kcal-breakdown");
+      if (breakdownEl) {
+        breakdownEl.classList.toggle("hidden", totalQty === 0);
+        const mk = document.getElementById("sidebar-me-kcal");
+        const dk = document.getElementById("sidebar-date-kcal");
+        if (mk) mk.textContent = `Me: ${meKcal} kcal`;
+        if (dk) dk.textContent = `Date: ${dateKcal} kcal`;
+      }
+
+      const emptyHtml = `<p class="text-xs text-espresso/60 text-center py-6">Your coffee date tray is empty. Tap <strong>+ Add</strong> on any drink or pastry!</p>`;
+      const itemsHtml = cart.length === 0 ? emptyHtml : cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2 py-2 border-b border-espresso/10 last:border-b-0 text-xs">
+          <div class="min-w-0 flex-1">
+            <p class="font-serif font-bold text-espresso truncate">${escapeHtml(item.name)}</p>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-espresso/70">₱${item.price * item.qty}</span>
+              <button type="button" onclick="toggleCartOwner(${idx})" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase cursor-pointer ${item.owner === "me" ? "bg-olive/15 text-olive" : "bg-terracotta/15 text-terracotta"}">
+                ${item.owner === "me" ? "Me" : "Date"}
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 flex-shrink-0">
+            <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-parchment border border-espresso/15 font-bold cursor-pointer">−</button>
+            <span class="w-5 text-center font-bold">${item.qty}</span>
+            <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-parchment border border-espresso/15 font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const sidebarList = document.getElementById("sidebar-cart-items");
+      if (sidebarList) sidebarList.innerHTML = itemsHtml;
+      const mobileList = document.getElementById("mobile-cart-items");
+      if (mobileList) mobileList.innerHTML = itemsHtml;
+    }
+
+    // EVENTS & PROMOS (Tab 3)
+    function claimVoucher() {
+      claimedVoucherCode = "BB-FRI-" + Math.floor(1000 + Math.random() * 9000);
+      const area = document.getElementById("voucher-action-area");
+      if (!area) return;
+      area.innerHTML = `
+        <div class="stamp-animate rounded-2xl border-2 border-dashed border-terracotta bg-parchment/80 p-3.5 text-center">
+          <p class="font-anton uppercase tracking-widest text-terracotta text-sm">✓ Voucher Claimed</p>
+          <p class="text-xs font-bold text-espresso mt-0.5">Code: ${claimedVoucherCode}</p>
+          <p class="text-[10.5px] text-espresso/70 mt-0.5">Show this stamp at the counter every Friday, 10 AM – 6 PM.</p>
+        </div>
+      `;
+      showToast("Friday Buy 1 Take 1 voucher stamp unlocked!");
+    }
+
+    function submitAcousticRsvp(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("rsvp-name");
+      const guestsSelect = document.getElementById("rsvp-guests");
+      const name = (nameInput?.value || "Guest").trim();
+      const guests = guestsSelect?.value || "2 Guests";
+      const container = document.getElementById("acoustic-rsvp-container");
+      if (!container) return;
+      container.innerHTML = `
+        <div class="rounded-2xl border border-warmGold/40 bg-warmGold/10 p-4 text-center space-y-1">
+          <p class="font-serif font-bold text-lg text-warmGold">See you, ${escapeHtml(name)}!</p>
+          <p class="text-xs text-parchment/85">Reserved: <strong>${escapeHtml(guests)}</strong> · May 27 at 7:00 PM</p>
+        </div>
+      `;
+      showToast(`Table reserved for ${name} (${guests})!`);
+    }
+
+    // COFFEE FACTS CAROUSEL (Tab 4)
+    function renderFactIllustration(icon) {
+      const svgs = {
+        coldbrew: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><path d="M26 20h28l-4 44a4 4 0 01-4 4H34a4 4 0 01-4-4L26 20z" fill="#FAF6EE"/><path d="M28 34h24l-2 28a2 2 0 01-2 2H32a2 2 0 01-2-2l-2-28z" fill="#6D7448" fill-opacity="0.22"/><rect x="33" y="38" width="10" height="10" rx="2" transform="rotate(-12 33 38)" stroke="#6D7448"/><rect x="42" y="45" width="9" height="9" rx="2" transform="rotate(14 42 45)" stroke="#6D7448"/><path d="M48 8L40 36" stroke="#C87A72" stroke-width="2.5"/><path d="M23 20h34"/></svg>`,
+        arabica: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><ellipse cx="32" cy="44" rx="14" ry="20" transform="rotate(-18 32 44)" fill="#6D7448" fill-opacity="0.18"/><path d="M26 26c6 10-4 22 10 34" stroke="#2C221E"/><ellipse cx="50" cy="36" rx="12" ry="17" transform="rotate(16 50 36)" fill="#FAF6EE"/><path d="M54 21c-5 8 4 19-8 29" stroke="#6D7448"/><path d="M18 16c4 0 8 4 8 8-4 0-8-4-8-8z" stroke="#6D7448"/></svg>`,
+        grinder: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><path d="M24 22h32l-4 14H28L24 22z" fill="#6D7448" fill-opacity="0.2"/><rect x="26" y="36" width="28" height="28" rx="4" fill="#FAF6EE"/><rect x="34" y="48" width="12" height="10" rx="2" stroke="#6D7448"/><circle cx="40" cy="53" r="1.5" fill="#2C221E"/><path d="M40 22V14h16"/><circle cx="58" cy="14" r="3" fill="#C87A72" stroke="#2C221E"/></svg>`,
+        roast: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><path d="M22 36h30v14a15 15 0 01-30 0V36z" fill="#FAF6EE"/><path d="M52 40h6a6 6 0 010 12h-6"/><path d="M16 65h42" stroke="#6D7448"/><path d="M30 28c0-6 5-7 5-13" stroke="#C87A72"/><path d="M40 28c0-6 5-7 5-13" stroke="#6D7448"/></svg>`,
+        cherry: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><path d="M42 16c-2 10-8 16-14 22" stroke="#6D7448"/><path d="M42 16c4 10 8 16 12 24" stroke="#6D7448"/><path d="M42 16c10-4 20 0 22 8-10 4-18 2-22-8z" fill="#6D7448" fill-opacity="0.25" stroke="#6D7448"/><circle cx="28" cy="48" r="11" fill="#C87A72" fill-opacity="0.85"/><circle cx="52" cy="50" r="11" fill="#C87A72" fill-opacity="0.65"/><circle cx="24" cy="44" r="2" fill="#FAF6EE" stroke="none"/><circle cx="48" cy="46" r="2" fill="#FAF6EE" stroke="none"/></svg>`,
+        water: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><path d="M40 12C40 12 18 36 18 50a22 22 0 0044 0C62 36 40 12 40 12z" fill="#FAF6EE"/><path d="M26 52a14 14 0 0028 0c0-6-5-14-14-24-9 10-14 18-14 24z" fill="#6D7448" fill-opacity="0.2" stroke="none"/><path d="M31 49a9 9 0 006 8" stroke="#6D7448"/></svg>`,
+        bloom: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><path d="M20 26h40L44 50H36L20 26z" fill="#FAF6EE"/><path d="M28 50h24l-2 16a3 3 0 01-3 3H33a3 3 0 01-3-3l-2-16z" fill="#6D7448" fill-opacity="0.18"/><circle cx="34" cy="20" r="2.5" stroke="#6D7448"/><circle cx="42" cy="14" r="3" stroke="#C87A72"/><circle cx="48" cy="21" r="2" stroke="#6D7448"/></svg>`,
+        jar: `<svg viewBox="0 0 80 80" fill="none" stroke="#2C221E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20"><rect x="26" y="14" width="28" height="8" rx="3" fill="#6D7448" fill-opacity="0.3"/><rect x="22" y="22" width="36" height="44" rx="8" fill="#FAF6EE"/><path d="M22 40h36" stroke="#6D7448" stroke-dasharray="3 3"/><ellipse cx="34" cy="52" rx="4" ry="6" transform="rotate(-20 34 52)" stroke="#2C221E" fill="#6D7448" fill-opacity="0.22"/><ellipse cx="46" cy="52" rx="4" ry="6" transform="rotate(18 46 52)" stroke="#2C221E" fill="#C87A72" fill-opacity="0.35"/></svg>`
+      };
+      return svgs[icon] || svgs.roast;
+    }
+
+    function renderFactCard() {
+      const stage = document.getElementById("fact-card-stage");
+      const counter = document.getElementById("fact-counter-pill");
+      const dots = document.getElementById("fact-dots");
+      if (!stage) return;
+
+      const fact = coffeeFacts[currentFactIndex];
+      if (!fact) return;
+
+      if (counter) {
+        counter.textContent = fact.isOutro ? "FIN" : `${fact.num} / 24`;
+      }
+
+      if (fact.isOutro) {
+        stage.innerHTML = `
+          <div class="p-8 sm:p-12 text-center bg-olive text-parchment space-y-3">
+            <span class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-parchment/80">Thanks for reading</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold">${escapeHtml(fact.headline)}</h3>
+            <p class="text-sm text-parchment/85">${escapeHtml(fact.subtext)}</p>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="p-6 sm:p-10 bg-beigeCard flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="space-y-3 flex-1 min-w-0">
+              <span class="inline-block px-3 py-1 rounded-full bg-olive/15 text-olive text-[11px] font-bold uppercase tracking-widest">Fact #${fact.num}</span>
+              <h3 class="font-serif text-2xl sm:text-4xl font-bold text-espresso leading-tight">${escapeHtml(fact.headline)}</h3>
+              <p class="font-editorial italic text-lg sm:text-xl text-olive font-semibold">${escapeHtml(fact.subtext)}</p>
+              <p class="text-xs sm:text-sm text-espresso/80 leading-relaxed max-w-2xl">${escapeHtml(fact.detail)}</p>
+            </div>
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-parchment border border-espresso/12 shadow-sm flex items-center justify-center flex-shrink-0 self-center sm:self-auto" aria-hidden="true">
+              ${renderFactIllustration(fact.icon)}
+            </div>
+          </div>
+        `;
+      }
+
+      if (dots) {
+        dots.innerHTML = coffeeFacts.map((f, idx) => `
+          <button type="button" onclick="goToFact(${idx})" aria-label="Go to fact ${idx + 1}" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition cursor-pointer ${idx === currentFactIndex ? "bg-olive scale-125" : "bg-espresso/20 hover:bg-espresso/40"}"></button>
+        `).join("");
+      }
+    }
+
+    function goToFact(index) {
+      if (isFactFlipping || index === currentFactIndex) return;
+      const dir = index > currentFactIndex ? "next" : "prev";
+      const stage = document.getElementById("fact-card-stage");
+      if (!stage) {
+        currentFactIndex = index;
+        renderFactCard();
+        return;
+      }
+
+      isFactFlipping = true;
+      stage.classList.remove("flip-in-next", "flip-in-prev");
+      stage.classList.add(dir === "next" ? "flip-out-next" : "flip-out-prev");
+
+      setTimeout(() => {
+        currentFactIndex = index;
+        renderFactCard();
+        stage.classList.remove("flip-out-next", "flip-out-prev");
+        stage.classList.add(dir === "next" ? "flip-in-next" : "flip-in-prev");
+        setTimeout(() => {
+          stage.classList.remove("flip-in-next", "flip-in-prev");
+          isFactFlipping = false;
+        }, 310);
+      }, 220);
+    }
+
+    function prevFact() {
+      const nextIndex = (currentFactIndex - 1 + coffeeFacts.length) % coffeeFacts.length;
+      goToFact(nextIndex);
+    }
+
+    function nextFact() {
+      const nextIndex = (currentFactIndex + 1) % coffeeFacts.length;
+      goToFact(nextIndex);
+    }
+
+    function setupSwipeGestures() {
+      const stage = document.getElementById("fact-card-stage");
+      if (!stage) return;
+      let startX = 0;
+
+      stage.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      stage.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (diff < -45) nextFact();
+        if (diff > 45) prevFact();
+      }, { passive: true });
+    }
+
+    // STRIP GRAY BACKGROUND FROM WHITE BRUSH STROKE IMAGE VIA OFFSCREEN CANVAS
+    function initWhiteBrushStroke() {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function() {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth || img.width;
+          canvas.height = img.naturalHeight || img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imageData.data;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            if (r < 235 || g < 235 || b < 235) {
+              data[i + 3] = 0;
+            }
+          }
+
+          ctx.putImageData(imageData, 0, 0);
+          const transparentPng = canvas.toDataURL("image/png");
+          document.documentElement.style.setProperty("--white-brush-png", `url("${transparentPng}")`);
+          document.querySelectorAll(".menu-brush-price, .price-tag").forEach(el => {
+            el.classList.add("brush-ready");
+          });
+          window.__whiteBrushReady = true;
+        } catch (err) {
+          // Keep clean pure-white organic fallback if cross-origin canvas reading is blocked
+        }
+      };
+      img.onerror = function() {
+        // Keep clean pure-white organic fallback if image fails to load offline
+      };
+      img.src = "https://i.postimg.cc/jqp3jSF6/white-brush-stroke.jpg";
+    }
+
+    // INITIALIZE APP
+    document.addEventListener("DOMContentLoaded", () => {
+      initWhiteBrushStroke();
+      renderReelsStrip();
+      renderMenu();
+      renderIgGrid();
+      renderFactCard();
+      setupSwipeGestures();
+      setupBottomOverscrollProgression();
+      updateCartUI();
+    });
+function initRackFocusScroll() {
+  const tabMenu = document.getElementById("tab-menu");
+  if (!tabMenu) return;
+  const chapters = [
+    tabMenu.querySelector(".hero-botanical-card"),
+    document.getElementById("reels-strip-grid")?.parentElement,
+    document.getElementById("menu-grid")?.closest(".lg\\:col-span-8")
+  ].filter(Boolean);
+
+  chapters.forEach(el => el.classList.add("rack-focus-section"));
+
+  let ticking = false;
+  function updateRackFocus() {
+    ticking = false;
+    if (tabMenu.classList.contains("hidden")) {
+      chapters.forEach(el => el.classList.remove("is-blurred"));
+      return;
+    }
+    const focusY = window.innerHeight * 0.48;
+    let closestEl = chapters[0];
+    let minDist = Infinity;
+    chapters.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const dist = Math.abs((rect.top + rect.height / 2) - focusY);
+      if (dist < minDist) {
+        minDist = dist;
+        closestEl = el;
+      }
+    });
+    chapters.forEach(el => el.classList.toggle("is-blurred", el !== closestEl));
+  }
+
+  function onScrollOrResize() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateRackFocus);
+    }
+  }
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize, { passive: true });
+  updateRackFocus();
+}
+document.addEventListener("DOMContentLoaded", initRackFocusScroll);
+  </script>
+</body>
+</html>
